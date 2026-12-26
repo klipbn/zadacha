@@ -43,7 +43,7 @@ sup { font-size: .64em; line-height: 0; vertical-align: .62em; }
 #snd { position: absolute; z-index: 20; right: 8px; top: calc(var(--st) + 6px); width: 48px; height: 46px; border-radius: 14px; background: rgba(16, 26, 78, .42); }
 #snd svg { display: block; width: 28px; height: 28px; margin: 0 auto; }
 #boot { position: absolute; z-index: 50; top: 0; bottom: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: center; padding: 24px; background: #101a4e; color: #cfdcff; font-family: Georgia, serif; text-align: center; transition: opacity .6s; }
-#boot.off { opacity: 0; pointer-events: none; }
+#boot.off { opacity: 0; } #boot.off * { animation-play-state: paused !important; }
 
 .up { animation: up .55s cubic-bezier(.2, .9, .3, 1) both; } @keyframes up { from { transform: translateY(60px); opacity: 0; } }
 .fadein { animation: fadein .6s both; } @keyframes fadein { from { opacity: 0; } }
@@ -61,13 +61,28 @@ sup { font-size: .64em; line-height: 0; vertical-align: .62em; }
 .pen[disabled] { opacity: .45; pointer-events: none; }
 .link { display: inline-block; min-height: 46px; padding: 9px 14px; font-size: 18px; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
+/* ---------- первый экран: сделай погромче ---------- */
+#boot.loud { flex-direction: column; padding: calc(var(--st) + 20px) 20px calc(var(--sb) + 24px); font-family: var(--tx); }
+.loud .mid { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.loud .phone { flex: 0 1 350px; min-height: 0; width: 100%; overflow: visible; }
+.loud h2 { max-width: 8.6em; margin-top: 16px; font: 900 min(40px, 10.600vw)/1.14 var(--hd); color: #fff; }
+.loud p { max-width: 340px; margin-top: 10px; font-size: min(19px, 5.300vw); }
+.loud .pen { flex: none; max-width: 360px; margin-top: 20px; }
+.loud .mus { animation: mus .24s ease-in-out infinite alternate; }
+.loud .press { animation: press 4.8s infinite; } @keyframes press { 0%, 6%, 14%, 19%, 27%, 32%, 40%, 100% { transform: translateX(9px); } 10%, 23%, 36% { transform: none; } }
+.loud .vb { animation: vb 4.8s infinite; } @keyframes vb { 0%, 8%, 13%, 21%, 26%, 34%, 39%, 100% { transform: none; } 10%, 23%, 36% { transform: translateX(-4px); } }
+.loud .lv { transform-box: fill-box; transform-origin: 50% 100%; animation: lv 4.8s infinite; } @keyframes lv { 0%, 10% { transform: scaleY(.25); } 13%, 23% { transform: scaleY(.5); } 26%, 36% { transform: scaleY(.75); } 39%, 93% { transform: none; } 100% { transform: scaleY(.25); } }
+.loud .w1 { animation: w1 4.8s infinite; } @keyframes w1 { 0%, 10% { opacity: .16; } 14%, 93% { opacity: 1; } 100% { opacity: .16; } }
+.loud .w2 { animation: w2 4.8s infinite; } @keyframes w2 { 0%, 23% { opacity: .16; } 27%, 93% { opacity: 1; } 100% { opacity: .16; } }
+.loud .w3 { animation: w3 4.8s infinite; } @keyframes w3 { 0%, 36% { opacity: .16; } 40%, 93% { opacity: 1; } 100% { opacity: .16; } }
+.loud .nt { animation: nt 3.4s infinite; } .loud .n2 { animation-delay: -1.2s; } .loud .n3 { animation-delay: -2.3s; } @keyframes nt { 0% { transform: translateY(8px); opacity: 0; } 25%, 70% { opacity: 1; } 100% { transform: translateY(-10px); opacity: 0; } }
+
 /* ---------- обложка ---------- */
 .title { top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; padding: calc(var(--st) + max(50px, 7vh)) 20px calc(var(--sb) + 24px); text-align: center; color: #fff; }
 .title canvas { display: block; margin: 0 auto; max-width: 100%; }
 .title h1 { width: 100%; font-size: 0; }
 .title.new { padding-top: calc(var(--st) + max(30px, 4.500vh)); } .title .ny { margin: -12px 0 0; font: 400 min(44px, 11.300vw)/1.2 var(--pen); } .title.new p:nth-child(3) { margin-top: 0; font-size: max(15px, min(17px, 4.300vw)); } .title.new p:nth-child(3) span { display: inline-block; white-space: nowrap; } .title p { margin-top: 6px; font-size: 20px; text-shadow: 0 1px 8px #0c1540, 0 0 3px #0c1540; }
 .title .low { margin-top: auto; width: 100%; max-width: 360px; }
-.title .loud { display: flex; align-items: center; justify-content: center; margin-top: 14px; font-size: 17px; line-height: 23px; } .loud svg { flex: none; width: 24px; height: 24px; margin-right: 7px; } .loud span { text-align: left; }
 .title .link { margin-top: 8px; color: #fff; text-shadow: 0 1px 6px #0c1540, 0 0 3px #0c1540; }
 
 /* ---------- тетрадный лист ---------- */
@@ -179,7 +194,7 @@ sup { font-size: .64em; line-height: 0; vertical-align: .62em; }
 @media (max-height: 620px) { .talk .gn { width: 96px; height: 132px; margin-bottom: -13px; } .talk .bub::before { left: 90px; } .talk .bub { font-size: 19px; line-height: 27px; padding: 13px 16px 14px; } .cal { transform: translateX(19px) scale(.74); } .title { padding-top: calc(var(--st) + 44px); } .eq { height: 52px; } .eq.ask { height: 60px; } .tag { height: 54px; line-height: 50px; } .seven .say { min-height: 98px; font-size: 22px; line-height: 28px; } .seven .card:first-child { padding: 7px 12px 8px; } .pen { height: 56px; } .pen svg { height: 56px; } }
 @media (max-width: 374px) { .eq { font-size: 25px; } .eq canvas { width: 46px !important; height: 46px !important; } .eq u { width: 20px; } .eq span { margin-left: 5px; } .eq .box { min-width: 74px; padding: 0 6px; } }
 @media (max-width: 359px) { .seven h2 { font-size: 19px; line-height: 26px; } .seven .card p { white-space: normal; font-size: 15px; line-height: 20px; } body { font-size: 18px; } .sheet h2 { font-size: 25px; } .bub { font-size: 17px; line-height: 24px; } }
-@media (prefers-reduced-motion: reduce) { .up, .popin, .nope, .gn .eye, .talking .mus { animation-duration: .01s; animation-iteration-count: 1; } .seven .orb { transition: none; } .seven .away, .seven .away .pt { transform: none; } .seven .pt { transition: opacity .4s; } }
+@media (prefers-reduced-motion: reduce) { .loud * { animation: none !important; } .up, .popin, .nope, .gn .eye, .talking .mus { animation-duration: .01s; animation-iteration-count: 1; } .seven .orb { transition: none; } .seven .away, .seven .away .pt { transform: none; } .seven .pt { transition: opacity .4s; } }
 
 </style>
 </head>
@@ -200,6 +215,10 @@ const PACKS = {"fx":"be46488f","m-apr":"53151cf6","m-dec":"6491a0de","m-feb":"b5
  * Голос ищет записи по этим же строкам: если текст поменять, строка останется без голоса, пока её не озвучить.
  */
 const CONFIG = {
+    // Самый первый экран. Голоса у него нет: до первого касания браузер не даёт странице звучать
+    loud: 'Мама, сделай звук погромче',
+    loudText: 'Тут музыка и говорящий гном. Кнопка громкости сбоку.',
+
     // Письмо в начале
     hello: 'Мама, привет!',
     letter: [
@@ -291,7 +310,7 @@ const buzz = (p) => { try { if (navigator.vibrate) navigator.vibrate(p); } catch
 const Store = {
     key: 'zadacha-2027',
     // done — сколько месяцев прошло (0…5); won остаётся и после «Посмотреть сначала»: полученную открытку нельзя потерять
-    fresh: () => ({ v: 1, met: false, done: 0, wishes: false, sound: true, won: false }),
+    fresh: () => ({ v: 1, met: false, done: 0, wishes: false, won: false }),
     d: null,
     load() {
         this.d = this.fresh();
@@ -306,9 +325,8 @@ const Store = {
         try { localStorage.setItem(this.key, JSON.stringify(this.d)); } catch (e) { /* нет доступа */ }
     },
     reset() {
-        const { sound, won } = this.d;
-        this.d = this.fresh();
-        this.d.sound = sound; this.d.won = won;
+        const won = this.d.won;
+        this.d = this.fresh(); this.d.won = won;
         this.save();
     },
 };
@@ -318,7 +336,7 @@ const Store = {
    (PACKS) вставляет build.py. Набор не пришёл — вернётся null, и страница обойдётся без него. */
 const Pack = (() => {
     const all = typeof PACKS === 'undefined' ? {} : PACKS, got = {}, data = {}, way = new Set();
-    window.PACK = (name, d) => { data[name] = d; if (d.say) Voice.put(d.say); };
+    window.PACK = (name, d) => { data[name] = d; if (d.say) Voice.put(d.say); Snd.came(name, d); };
 
     function load(name) {
         if (!all[name]) return Promise.resolve(null);
@@ -388,6 +406,20 @@ const Snd = (() => {
         for (let i = 0; i < s.length; i += 3) { t += DIG.indexOf(s[i]); r.push([t, DIG.indexOf(s[i + 1]) + 48, DIG.indexOf(s[i + 2])]); }
         return r;
     }
+    /* Боковой переключатель айфона «без звука» глушит музыку страницы. С iOS 17 это отменяет audioSession,
+       а раньше помогал только обычный <audio>: пока он играет тишину, слышно и всё остальное */
+    let still = null;
+    function brave() {
+        try {
+            if (navigator.audioSession) { navigator.audioSession.type = 'playback'; return; }
+            if (!/iPhone|iPad|iPod/.test(navigator.userAgent)) return;
+            const n = 4000, b = (v, k) => { let r = ''; for (let i = 0; i < k; i++) r += String.fromCharCode((v >> (8 * i)) & 255); return r; };
+            still = new Audio(`data:audio/wav;base64,${btoa(`RIFF${b(36 + n, 4)}WAVEfmt ${b(16, 4)}${b(1, 2)}${b(1, 2)}${b(8000, 4)}${b(8000, 4)}${b(1, 2)}${b(8, 2)}data${b(n, 4)}${'\x80'.repeat(n)}`)}`);
+            still.loop = true;
+        } catch (e) { /* не поддерживается */ }
+    }
+    const hold = () => { if (still && still.paused && !document.hidden) { const p = still.play(); if (p) p.catch(() => {}); } };
+
     function boot() {
         const C = window.AudioContext || window.webkitAudioContext;
         if (!C) return false;
@@ -396,10 +428,13 @@ const Snd = (() => {
         const lim = ac.createDynamicsCompressor(), node = (to, v = 1) => { const g = ac.createGain(); g.gain.value = v; g.connect(to); return g; };
         lim.threshold.value = -4; lim.knee.value = 3; lim.ratio.value = 16; lim.attack.value = 0.002; lim.release.value = 0.12; lim.connect(ac.destination);
         out = node(lim, on ? 1 : 0); fx = node(out); vox = node(out); tuneG = node(out, MIX.tune[0]); airG = node(out, MIX.air[0]);
-        // отзвук комнаты
-        const n = Math.floor(ac.sampleRate * 1.8), ir = ac.createBuffer(2, n, ac.sampleRate);
-        for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3.2); }
-        const cv = ac.createConvolver(); cv.buffer = ir; wet = node(cv, 0.16); cv.connect(out);
+        // отзвук комнаты для шкатулки. Считается позже, чтобы первое касание отозвалось без заминки
+        const cv = ac.createConvolver(); wet = node(cv, 0.16); cv.connect(out);
+        setTimeout(() => {
+            const n = Math.floor(ac.sampleRate * 1.8), ir = ac.createBuffer(2, n, ac.sampleRate);
+            for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3.2); }
+            cv.buffer = ir;
+        }, 1500);
         return true;
     }
     const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
@@ -479,7 +514,8 @@ const Snd = (() => {
     }
     /* Зациклённая запись. from — откуда начать: у вальса сначала каденция арфы, а по кругу идёт только тема */
     async function layer(d, to, fade, me) {
-        const b = d ? await Pack.decode(d.a) : null;
+        const b = d ? await (d.b || Pack.decode(d.a)) : null;
+        if (d) d.b = null;
         if (!b || now !== me) return false;
         const s = ac.createBufferSource(), g = ac.createGain(), t = ac.currentTime + 0.05;
         s.buffer = b; s.loop = true; s.loopStart = d.pre; s.loopEnd = d.pre + d.len;
@@ -523,15 +559,14 @@ const Snd = (() => {
         get on() { return on; },
         /* Браузер разрешает звук только после касания */
         unlock() {
-            if (!ac) {
-                // иначе на айфоне с выключенным боковым звуком сайт молчит
-                try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* не поддерживается */ }
-                if (!boot()) return;
-            }
+            if (!ac) { brave(); if (!boot()) return; }
+            hold();
             if (ac.state !== 'running' && !document.hidden) ac.resume().then(ready).catch(() => {}); else ready();
         },
         /* Музыка и голоса природы: dec, jan … jun, waltz */
         music(name) { want = name; ready(); },
+        /* Нужная музыка пришла раньше первого касания: расшифровать сразу, тогда она начнётся без заминки */
+        came(name, d) { if (!ac && name === `m-${want}`) [d.tune, d.air].forEach((q) => { if (q) q.b = Pack.decode(q.a); }); },
         /* Пока решают задачу, музыка тише */
         quiet(q) { task = q; mix(); },
         /* Пока говорят — ещё тише */
@@ -543,7 +578,7 @@ const Snd = (() => {
             if (v) sample(v, name, arg); else { const f = FX[name] || FX[ALIAS[name]]; if (f) f(ac.currentTime + 0.01, arg); }
         },
         set(v) { on = v; if (out) out.gain.setTargetAtTime(v ? 1 : 0, ac.currentTime, 0.05); if (v) ready(); else Voice.stop(); },
-        hush(h) { if (!ac) return; if (h) ac.suspend(); else ac.resume().catch(() => {}); },
+        hush(h) { if (!ac) return; if (h) { ac.suspend(); if (still) still.pause(); } else { ac.resume().catch(() => {}); hold(); } },
         /* Для голоса: контекст, если звук сейчас слышен, и выход */
         get ctx() { return ac && on && ac.state === 'running' ? ac : null; },
         get vox() { return vox; },
@@ -1490,6 +1525,23 @@ ${n >= 4 ? `<g transform="translate(134 60) rotate(20)"><path d="M0 0C-16-18-26-
 </g></svg>`;
 }
 
+/* Телефон с говорящим гномом: красный карандаш нажимает «громче». У айфона эти кнопки слева, у остальных справа */
+function phoneSvg() {
+    const left = /iPhone|iPod/.test(navigator.userAgent), x = (v) => (left ? 320 - v : v);
+    const arc = (r, i) => `<path class="w${i}" d="M${160 - r * 0.866} ${196 - r / 2}A${r} ${r} 0 0 0 ${160 - r * 0.866} ${196 + r / 2}M${160 + r * 0.866} ${196 - r / 2}A${r} ${r} 0 0 1 ${160 + r * 0.866} ${196 + r / 2}"/>`;
+    const note = (a, b, k, i) => `<g transform="translate(${x(a)} ${b}) scale(${k})"><path class="nt n${i}" d="M-3-7.500l11-2.300V3.800a3.300 3 0 1 1-2-2.700V-4.500l-7 1.500v9.800a3.300 3 0 1 1-2-2.700z"/></g>`;
+    return `<svg class="phone" viewBox="0 0 320 300" aria-hidden="true">
+<defs><radialGradient id="pg"><stop offset="0" stop-color="#ffd98a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient><linearGradient id="pb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9c8e8"/></linearGradient><linearGradient id="ps" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f97e0"/><stop offset=".75" stop-color="#cfe8fd"/></linearGradient><clipPath id="pc"><rect x="105" y="23" width="110" height="254" rx="18"/></clipPath></defs>
+<circle cx="160" cy="160" r="158" fill="url(#pg)"/>
+<g fill="none" stroke="#ffd36b" stroke-width="8" stroke-linecap="round">${arc(88, 1)}${arc(113, 2)}${arc(138, 3)}</g>
+<g transform="${left ? 'translate(320 0) scale(-1 1)' : ''}"><rect x="216" y="112" width="14" height="32" rx="4" fill="#93a6d3"/><rect class="vb" x="216" y="72" width="14" height="32" rx="4" fill="#ffc93c"/></g>
+<rect x="96" y="14" width="128" height="272" rx="27" fill="url(#pb)"/>
+<g clip-path="url(#pc)"><path d="M100 20h120v262H100z" fill="url(#ps)"/><path d="M100 262q34-26 66-14t56-6v40H100z" fill="#fff"/>${gnomeSvg(0, true).replace('<svg ', '<svg x="91" y="121" width="138" height="159" ')}</g>
+<g transform="${left ? 'translate(320 0) scale(-1 1)' : ''}"><rect x="198" y="42" width="9" height="74" rx="4.500" fill="#12215c" opacity=".35"/><rect class="lv" x="198" y="42" width="9" height="74" rx="4.500" fill="#fff"/>
+<g transform="rotate(-9 232 88)"><g class="press"><path d="M241 83.500L259 73v30l-18-10.500z" fill="#f2cf9c"/><path d="M241 92.500L259 95v8z" fill="#d8a866"/><path d="M231.500 88q0-1 1-1.600l9-5.200v13.600l-9-5.200q-1-.6-1-1.600z" fill="#d42c3d"/><path d="M258 73h42v30h-42z" fill="#d42c3d"/><path d="M258 73h42v7.500h-42z" fill="#f0606c"/><path d="M258 95.500h42v7.500h-42z" fill="#a01a2c"/><path d="M300 73h5v30h-5z" fill="#f3d48a"/><path d="M305 73h8q5 0 5 5v20q0 5-5 5h-8z" fill="#3457c8"/><path d="M305 73h8q5 0 5 5v2.500h-13z" fill="#6d8df0"/><path d="M305 95.500h13V98q0 5-5 5h-8z" fill="#223c96"/></g></g></g>
+<g fill="#ffd36b">${note(56, 92, 2, 1)}${note(78, 44, 1.5, 2)}${note(34, 40, 1.3, 3)}</g></svg>`;
+}
+
 const UI = {
     root: null, bar: null, raf: 0,
     icons: {
@@ -1500,7 +1552,7 @@ const UI = {
     init() {
         this.root = $('#ui');
         const b = $('#snd'), draw = () => { b.innerHTML = this.icons[Snd.on ? 'on' : 'off']; b.setAttribute('aria-label', Snd.on ? 'Выключить звук' : 'Включить звук'); };
-        b.addEventListener('click', () => { Snd.unlock(); Snd.set(!Snd.on); Store.d.sound = Snd.on; Store.save(); draw(); if (Snd.on) Main.ahead(); });
+        b.addEventListener('click', () => { Snd.unlock(); Snd.set(!Snd.on); draw(); if (Snd.on) Main.ahead(); });
         draw();
     },
     clear() { Voice.stop(); this.root.innerHTML = ''; this.bar = null; Scene.rest(false); },
@@ -1837,11 +1889,20 @@ const Finale = {
     },
 };
 
-/* Ход открытки: обложка → письмо → гном → пять месяцев, в двух из них по задаче → цветик-семицветик → код → поздравление. */
+/* Ход открытки: просьба прибавить звук → обложка → письмо → гном → пять месяцев, в двух из них по задаче → цветик-семицветик → код → поздравление. */
 const Main = {
     songs: ['jan', 'feb', 'mar', 'apr', 'may', 'jun'],
     /* Музыка, голоса природы и цвет полоски браузера: у каждого месяца свои */
     air(n, song = this.songs[n]) { Snd.music(song); Snd.birds(n >= 2 ? 1 : 0); $('meta[name=theme-color]').content = ['#121d54', '#659bde', '#54a0e6', '#5faeeb', '#5daae5', '#57a4e7'][n]; },
+
+    /* Самый первый экран, на том же занавесе, что и загрузка: сделай погромче. Звук при каждом открытии включён,
+       но браузер молчит до первого касания. Касание кнопки его разрешает, и обложка открывается уже с музыкой */
+    loud() {
+        const b = $('#boot'), m = $('meta[name=theme-color]'), was = m.content, nap = setTimeout(() => Scene.rest(true), 600); // сад под занавесом нарисован и ждёт
+        m.content = '#101a4e'; b.className = 'loud';
+        b.innerHTML = `<div class="mid fadein">${phoneSvg()}<h2>${rich(esc(CONFIG.loud))}</h2><p>${rich(esc(CONFIG.loudText))}</p></div>`;
+        b.append(UI.pen('Готово', () => { m.content = was; clearTimeout(nap); Scene.rest(false); b.classList.add('off'); setTimeout(() => b.remove(), 700); }));
+    },
 
     start() {
         const d = Store.d, all = d.done === 5 && d.wishes;
@@ -1853,7 +1914,6 @@ const Main = {
         $('h1', e).append(UI.logo(w, d.done >= 3));
         const low = $('.low', e);
         low.append(UI.pen(d.met && !all ? 'Продолжить' : 'Открыть', () => { e.remove(); if (all) Finale.card(); else this.run(); }));
-        if (!all && Pack.has('v-intro')) low.append(el('p', 'loud', `${UI.icons.ear}<span>Лучше со звуком: гном говорящий</span>`));
         // прогресс стирается только со второго касания
         if (d.met && !all) { let sure = false; const b = UI.tap(el('button', 'link', 'Начать сначала'), () => { if (!sure) { sure = true; b.textContent = 'Стереть всё и начать?'; return; } Store.reset(); Scene.jump(0); this.start(); }); low.append(b); }
         if (d.won && !all) low.append(UI.tap(el('button', 'link', 'Открыть поздравление'), () => { Scene.jump(5); this.air(5, 'waltz'); Finale.card(); }));
@@ -1922,13 +1982,12 @@ const Main = {
 };
 
 async function boot() {
-    Store.load(); Snd.set(Store.d.sound);
+    Store.load();
     try { await Promise.race([Promise.all(['900 40px "Vollkorn X"', '500 19px "Literata X"', '400 26px "Pangolin X"', '400 30px "Marck X"', '600 27px "Caveat X"'].map((f) => document.fonts.load(f, 'Мама abc 123'))), wait(3500)]); } catch (e) { /* системный шрифт тоже подойдёт */ }
     Scene.init($('#scene'), Store.d.done);
     UI.init();
     Main.start();
-    await wait(80);
-    $('#boot').classList.add('off'); setTimeout(() => $('#boot').remove(), 700);
+    Main.loud();
 }
 addEventListener('pointerdown', () => Snd.unlock(), true);
 addEventListener('touchend', () => Snd.unlock(), true);
