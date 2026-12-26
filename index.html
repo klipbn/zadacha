@@ -67,6 +67,7 @@ sup { font-size: .64em; line-height: 0; vertical-align: .62em; }
 .title h1 { width: 100%; font-size: 0; }
 .title p { margin-top: 6px; font-size: 20px; text-shadow: 0 1px 8px #0c1540, 0 0 3px #0c1540; }
 .title .low { margin-top: auto; width: 100%; max-width: 360px; }
+.title .loud { display: flex; align-items: center; justify-content: center; margin-top: 14px; font-size: 17px; line-height: 23px; } .loud svg { flex: none; width: 24px; height: 24px; margin-right: 7px; } .loud span { text-align: left; }
 .title .link { margin-top: 8px; color: #fff; text-shadow: 0 1px 6px #0c1540, 0 0 3px #0c1540; }
 
 /* ---------- тетрадный лист ---------- */
@@ -80,6 +81,7 @@ sup { font-size: .64em; line-height: 0; vertical-align: .62em; }
 .sheet h2 { font: 900 min(28px, 7.100vw)/34px var(--hd); font-feature-settings: "lnum"; color: var(--ink); }
 .sheet h2 small { display: block; font: 500 17px/22px var(--tx); color: #5b6ba6; }
 .sheet .lead { margin-top: 9px; }
+.sheet h2 { position: relative; } .sheet h2 .ear { position: absolute; right: -37px; top: -5px; width: 46px; height: 46px; border-radius: 23px; background: #fff; box-shadow: inset 0 0 0 2px #b9c7ea, 0 2px 0 #b9c7ea; color: var(--blue); } .ear svg { display: block; width: 27px; height: 27px; margin: 0 auto; }
 .sheet .lead b { font-weight: 500; color: var(--red); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 #ui > .cheat { left: auto; right: 64px; top: calc(var(--st) + 7px); z-index: 6; min-height: 44px; padding: 4px 14px 7px; border-radius: 4px 12px 4px 12px; background: linear-gradient(#fff6c4, #ffe98a); box-shadow: 0 2px 6px rgba(60, 50, 20, .45); color: #5d4100; font: 900 19px/1.2 var(--hd); transform: rotate(-2deg); }
 
@@ -96,7 +98,7 @@ sup { font-size: .64em; line-height: 0; vertical-align: .62em; }
 .talk .bub { position: relative; padding: 16px 18px 17px; border-radius: 18px; font-size: 20px; line-height: 29px; box-shadow: 0 6px 22px rgba(10, 20, 60, .3); }
 .talk .bub::before { content: ""; position: absolute; left: 126px; top: -13px; border: 7px solid transparent; border-bottom: 9px solid #fff; border-left: 9px solid #fff; }
 .talk .pen { margin-top: 12px; }
-.gn .mus { transform-box: fill-box; transform-origin: 50% 30%; } .talking .mus { animation: mus .22s ease-in-out 7 alternate; } @keyframes mus { to { transform: rotate(-2.6deg) translateY(1.6px); } }
+.gn .mus { transform-box: fill-box; transform-origin: 50% 12%; transform: translateY(calc(var(--m, 0) * 5px)) scaleY(calc(1 + var(--m, 0) * .05)); } .talking .mus { animation: mus .22s ease-in-out 7 alternate; } @keyframes mus { to { transform: rotate(-2.6deg) translateY(1.6px); } }
 .gn .eye { transform-box: fill-box; transform-origin: 50% 50%; animation: blink 4.3s infinite; } @keyframes blink { 0%, 95%, 100% { transform: scaleY(1); } 97.500% { transform: scaleY(.1); } }
 
 /* ---------- отрывной календарь ---------- */
@@ -110,6 +112,8 @@ sup { font-size: .64em; line-height: 0; vertical-align: .62em; }
 /* ---------- письмо ---------- */
 .letter p { font: 600 27px/34px var(--let); color: #28399e; margin-bottom: 14px; }
 .letter .hi { font-size: 34px; margin-bottom: 8px; }
+.letter p { transition: color .3s; } .letter p.now { color: #b3122a; }
+.letter .peek { position: absolute; right: 44px; bottom: 0; width: 118px; height: 112px; overflow: hidden; animation-delay: .8s; } .peek .gn { display: block; width: 118px; height: 136px; } .sheet.letter { padding-bottom: 134px; }
 .letter .sg { text-align: right; font-size: 30px; }
 .letter .pen { margin-top: 20px; }
 
@@ -127,6 +131,7 @@ sup { font-size: .64em; line-height: 0; vertical-align: .62em; }
 .ex.bad u::after, .ex.bad s::after { width: calc(100% + 6px); transition: width .4s; }
 .ex .fine { position: absolute; right: -2px; top: 50%; margin-top: -24px; color: var(--red); font: 900 36px/44px var(--hd); }
 .fr { display: inline-block; vertical-align: middle; text-align: center; font-size: .74em; line-height: 1.02; margin: 0 .1em; } .fr i { display: block; font-style: normal; padding: 0 .16em; } .fr i + i { border-top: 2px solid; padding-top: .04em; }
+.work .kid { margin-top: 10px; padding-right: 60px; font: 400 23px/29px var(--kid); color: var(--blue); }
 .sq { border-top: 2px solid; padding: 1px 2px 0 1px; } .rt { display: inline-block; width: .62em; height: 1.06em; margin-right: -1px; vertical-align: -.2em; }
 .grade { position: absolute; right: 26px; top: 2px; font: 400 66px/64px var(--pen); color: var(--red); transform: rotate(-8deg); }
 .marks { display: flex; justify-content: space-between; margin: 16px 0 0; }
@@ -211,7 +216,8 @@ sup { font-size: .64em; line-height: 0; vertical-align: .62em; }
 .dip .sgn { display: flex; justify-content: space-between; margin: 4px 0 0; font-size: 15px; line-height: 20px; color: #5b6ba6; } .dip .sgn i { display: block; height: 32px; font: 400 27px/32px var(--pen); color: var(--blue); }
 .dip .dt { margin-top: 12px; font-size: 16px; line-height: 22px; color: #5b6ba6; }
 .dip .wish { margin-top: 16px; padding: 15px 18px 16px; border-radius: 14px; background: rgba(255, 255, 255, .95); box-shadow: 0 4px 16px rgba(10, 20, 60, .25); } .dip .wish h3 { font: 900 25px/31px var(--hd); color: var(--ink); } .dip .wish .sg { font: 600 30px/34px var(--let); color: #28399e; }
-.dip .pen { margin-top: 16px; height: 66px; } .dip .pen svg { height: 66px; } .dip .link { color: #fff; text-shadow: 0 1px 6px #1b4a20, 0 0 3px #1b4a20; }
+.dip .pen { margin-top: 16px; height: 66px; } .dip .pen svg { height: 66px; } .dip .link { color: #fff; text-shadow: 0 1px 6px #1b4a20, 0 0 3px #1b4a20; } .dip .from { display: block; width: max-content; margin: 0 auto; font-size: 16px; }
+.note { z-index: 4; bottom: calc(var(--sb) + 30px); display: flex; align-items: center; justify-content: center; margin: 0 auto; width: max-content; max-width: 92%; padding: 9px 17px 10px 13px; border-radius: 22px; background: rgba(16, 26, 78, .72); color: #fff; font-size: 18px; font-size: min(18px, 4.6vw); line-height: 25px; white-space: nowrap; animation: note 6s both; pointer-events: none; } .note.off { animation: noteoff .35s both; } @keyframes noteoff { from { opacity: 1; } to { opacity: 0; } } .note svg { flex: none; width: 22px; height: 22px; margin-right: 9px; } @keyframes note { 0% { opacity: 0; transform: translateY(14px); } 9%, 86% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 .toast { z-index: 30; bottom: calc(var(--sb) + 26px); margin: 0 auto; width: max-content; max-width: 88%; padding: 12px 18px; border-radius: 14px; background: rgba(20, 28, 70, .95); color: #fff; font-size: 18px; line-height: 25px; text-align: center; animation: toast 4.500s both; pointer-events: none; } @keyframes toast { 0% { opacity: 0; transform: translateY(20px); } 6%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 
 @media (max-height: 620px) { .talk .gn { width: 96px; height: 132px; margin-bottom: -13px; } .talk .bub::before { left: 90px; } .talk .bub { font-size: 19px; line-height: 27px; padding: 13px 16px 14px; } .cal { transform: translateX(19px) scale(.74); } .title { padding-top: calc(var(--st) + 44px); } .eq { height: 60px; } .eq.ask { height: 66px; } .keys button { height: 50px; line-height: 46px; } .theo .say { min-height: 60px; font-size: 25px; line-height: 31px; } .pen { height: 56px; } .pen svg { height: 56px; } }
@@ -231,6 +237,7 @@ sup { font-size: .64em; line-height: 0; vertical-align: .62em; }
 <noscript>Для этой открытки нужен JavaScript.</noscript>
 <script>
 'use strict';
+const PACKS = {"fx":"5a2a512a","m-apr":"53151cf6","m-dec":"6491a0de","m-feb":"b555aba1","m-jan":"3b282a53","m-jun":"e85434c2","m-mar":"5d7a487a","m-may":"bf5e7c1d","m-waltz":"9051a589","v-all":"3ac1f1b7","v-apr":"7befb337","v-feb":"e4330e5c","v-fin":"9d6cc593","v-intro":"ae4f66e6","v-jan":"e445f308","v-jun":"fc535eef","v-mar":"2609ef7b","v-may":"8f823add"};
 /*
  * НАСТРОЙКИ ПОДАРКА: всё, что может захотеться поменять, лежит здесь.
  * После правки выполнить: python3 build.py
@@ -244,7 +251,8 @@ const CONFIG = {
     code: ['КАБАЧКИ', 'ДЕЛЯТСЯ', 'НА ВСЕХ,', 'КРОМЕ', 'НУЛЯ'],
     codeText: 'Кабачки делятся на всех, кроме нуля',
 
-    // Письмо в начале
+    // Письмо в начале. Озвучка ищет записи по этим же строкам: если текст поменять, строка будет без голоса
+    hello: 'Мама, привет!',
     letter: [
         'До лета пять месяцев. Но есть способ быстрее: одна решённая задача — и месяца как не бывало.',
         'Реши все пять, и на даче будет июнь. А на табличках в саду появится код. Пришли его мне: по нему выдают подарок.',
@@ -370,6 +378,51 @@ const Store = {
     },
 };
 
+/* Записи голоса, музыки и шумов лежат рядом, в audio/<имя>.js. Набор подключается обычным <script>,
+   поэтому работает и на сайте, и при открытии страницы с диска. Перечень наборов с отпечатками содержимого
+   (PACKS) вставляет build.py. Набор не пришёл — вернётся null, и страница обойдётся без него. */
+const Pack = (() => {
+    const all = typeof PACKS === 'undefined' ? {} : PACKS, got = {}, data = {}, way = new Set();
+    window.PACK = (name, d) => { data[name] = d; if (d.say) Voice.put(d.say); };
+
+    function load(name) {
+        if (!all[name]) return Promise.resolve(null);
+        if (!got[name]) {
+            const p = got[name] = new Promise((done) => {
+                const go = (left) => {
+                    const s = el('script');
+                    s.src = `audio/${name}.js?${all[name]}`;
+                    s.onload = () => { s.remove(); done(data[name] || null); };
+                    s.onerror = () => { s.remove(); if (left) setTimeout(() => go(left - 1), 1500); else { delete got[name]; done(null); } };
+                    document.head.append(s);
+                };
+                go(2);
+            });
+            way.add(p); p.then(() => way.delete(p));
+        }
+        return got[name];
+    }
+
+    /* Впрок — по одному, чтобы на медленной связи нужное не ждало лишнего */
+    let tail = Promise.resolve(), left = 0;
+    const later = (...names) => names.forEach((n) => { left++; tail = tail.then(() => (Snd.on ? load(n) : null)).then(() => { left--; }); });
+
+    /* mp3 в base64 → звук. Через «заочный» контекст: он работает и до первого касания */
+    let dec = null;
+    const decode = (b64) => new Promise((done) => {
+        try {
+            const s = atob(b64), a = new Uint8Array(s.length), C = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+            for (let i = 0; i < a.length; i++) a[i] = s.charCodeAt(i);
+            dec = dec || new C(2, 1, 44100);
+            const p = dec.decodeAudioData(a.buffer, done, () => done(null));
+            if (p && p.catch) p.catch(() => done(null));
+        } catch (e) { done(null); }
+    });
+
+    /* busy — что-то ещё в пути */
+    return { load, later, decode, has: (n) => !!all[n], get busy() { return left > 0 || way.size > 0; } };
+})();
+
 /* Музыка Петра Чайковского. Ноты из библиотеки Mutopia, общественное достояние.
    Каждая нота записана тремя знаками: сколько шестнадцатых прошло, высота, длина. */
 const MUSIC = {
@@ -381,11 +434,18 @@ const MUSIC = {
     summer: { len: 128, bpm: 84, notes: '0a42m10r10y11A11D11C11m20r20A11y11h40C22m10q12C42m20q22a40C22m10q10A11C11D11C11m20q20A11C11f40A22m10r12y42m20r22a40y22m10r10y11y11A11y11m20r20w11v11h40y22m10q12w42m20q22a40w22m10q10w11w11y11w11m20q20v11t11f40v22j10m12r42j20m22a40r82j10m14j20m22f40r22m10r14m20r22a42m10r10y11A11D11C11m20r20A11y11h40C22m10q12C42m20q22a40C22m10q10A11C11D11C11m20q20A11C11f40A22m10r12y42m20r22a40y22m10r10y11y11A11y11m20r20w11v11h40y22m10q12w42m20q2' },
 };
 
-/* Звук: музыкальная шкатулка и мелкие шумы. Всё синтезируется, файлов нет. */
+/* Звук. Главное — записи: музыка, голоса природы и шумы приходят наборами (см. 02-pack.js).
+   Музыкальная шкатулка и шумы, которые синтезируются ниже, — запасные, на случай плохой связи. */
 const Snd = (() => {
     const DIG = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
-    const VOL = 1.4;
-    let ac = null, out, wet, bus = null, on = true, want = '', song = '', timer = 0, list = [], at = 0, t0 = 0, level = 1, birds = 0;
+    // громкость: обычно, пока решают задачу, пока кто-то говорит
+    const MIX = { tune: [0.85, 0.42, 0.2], air: [1, 0.6, 0.4] };
+    // чем заменить запись, если она не пришла
+    const SPARE = { dec: 'winter', jan: 'winter', feb: 'spring', mar: 'spring', apr: 'summer', may: 'summer', jun: 'summer', waltz: 'summer' };
+    const ALIAS = { clink: 'knock', stamp: 'knock', plant: 'pop', dig: 'tap', coins: 'ok' };
+    let ac = null, out, fx, vox, tuneG, airG, wet, bus = null, on = true, want = '', song = '', timer = 0, list = [], at = 0, t0 = 0, birds = 0;
+    let task = false, speech = false, now = { name: '', layers: [], fx: {} };
+    const REC = {}, turnOf = {};
 
     /* Разобрать строку нот: [шаг, высота, длина] */
     function parse(s) {
@@ -397,12 +457,14 @@ const Snd = (() => {
         const C = window.AudioContext || window.webkitAudioContext;
         if (!C) return false;
         ac = new C();
-        out = ac.createGain(); out.gain.value = on ? VOL : 0;
-        const lim = ac.createDynamicsCompressor(); out.connect(lim); lim.connect(ac.destination);
+        // записи уже сведены, компрессор только страхует от перегруза
+        const lim = ac.createDynamicsCompressor(), node = (to, v = 1) => { const g = ac.createGain(); g.gain.value = v; g.connect(to); return g; };
+        lim.threshold.value = -4; lim.knee.value = 3; lim.ratio.value = 16; lim.attack.value = 0.002; lim.release.value = 0.12; lim.connect(ac.destination);
+        out = node(lim, on ? 1 : 0); fx = node(out); vox = node(out); tuneG = node(out, MIX.tune[0]); airG = node(out, MIX.air[0]);
         // отзвук комнаты
         const n = Math.floor(ac.sampleRate * 1.8), ir = ac.createBuffer(2, n, ac.sampleRate);
         for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3.2); }
-        const cv = ac.createConvolver(); cv.buffer = ir; wet = ac.createGain(); wet.gain.value = 0.16; wet.connect(cv); cv.connect(out);
+        const cv = ac.createConvolver(); cv.buffer = ir; wet = node(cv, 0.16); cv.connect(out);
         return true;
     }
     const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
@@ -422,15 +484,15 @@ const Snd = (() => {
         const s = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain();
         s.buffer = b; fl.type = type; fl.Q.value = q; fl.frequency.setValueAtTime(f0, t); fl.frequency.exponentialRampToValueAtTime(f1, t + d);
         g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + d * 0.15); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
-        s.connect(fl); fl.connect(g); g.connect(out); s.start(t);
+        s.connect(fl); fl.connect(g); g.connect(fx); s.start(t);
     }
     function sweep(t, f0, f1, d, v, type = 'sine') {
         const o = ac.createOscillator(), g = ac.createGain();
         o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + d);
         g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
-        o.connect(g); g.connect(out); g.connect(wet); o.start(t); o.stop(t + d + 0.02);
+        o.connect(g); g.connect(fx); g.connect(wet); o.start(t); o.stop(t + d + 0.02);
     }
-    const chord = (t, notes, gap, v) => notes.forEach((m, i) => { tine(m, t + i * gap, v, out); tine(m, t + i * gap, v, wet); });
+    const chord = (t, notes, gap, v) => notes.forEach((m, i) => { tine(m, t + i * gap, v, fx); tine(m, t + i * gap, v, wet); });
     const FX = {
         tap: (t) => { hiss(t, 0.05, 0.16, 2600, 900); sweep(t, 420, 240, 0.06, 0.07); },
         pen: (t) => { for (let i = 0; i < 4; i++) hiss(t + i * 0.075, 0.085, 0.15, 3400 + (i % 2) * 900, 2500, 1.6); },
@@ -447,39 +509,196 @@ const Snd = (() => {
         petal: (t, i = 0) => chord(t, [[69, 71, 73, 76, 78, 81, 83, 85, 88, 90, 93, 95, 97][i % 13]], 0, 0.22),
     };
 
+    /* ---------- запасная музыкальная шкатулка ---------- */
     function pump() {
         if (!ac || !song || ac.state !== 'running') return;
         const M = MUSIC[song], st = 15 / M.bpm;
         while (true) {
             const [s, m, d] = list[at % list.length], t = t0 + (Math.floor(at / list.length) * M.len + s) * st;
             if (t > ac.currentTime + 0.7) break;
-            if (t > ac.currentTime - 0.05) { const v = (m > 74 ? 0.105 : 0.062) * (0.9 + Math.random() * 0.2) * (d > 5 ? 1.1 : 1); tine(m, Math.max(t, ac.currentTime), v, bus); }
+            if (t > ac.currentTime - 0.05) { const v = (m > 74 ? 0.15 : 0.09) * (0.9 + Math.random() * 0.2) * (d > 5 ? 1.1 : 1); tine(m, Math.max(t, ac.currentTime), v, bus); }
             at++;
         }
         if (birds && Math.random() < 0.05) FX.bird(ac.currentTime + Math.random() * 0.2);
     }
-    function start(name) {
-        if (!ac || song === name) return;
-        const now = ac.currentTime;
-        if (bus) { const old = bus; old.gain.cancelScheduledValues(now); old.gain.setValueAtTime(old.gain.value, now); old.gain.linearRampToValueAtTime(0, now + 1.1); setTimeout(() => old.disconnect(), 1500); }
+    function box(name) {
+        if (song === name) return;
+        const t = ac.currentTime;
+        if (bus) { const old = bus; old.gain.cancelScheduledValues(t); old.gain.setValueAtTime(old.gain.value, t); old.gain.linearRampToValueAtTime(0, t + 1.1); setTimeout(() => old.disconnect(), 1500); }
         song = name; bus = null;
         if (!name) return;
-        bus = ac.createGain(); bus.gain.setValueAtTime(0, now); bus.gain.linearRampToValueAtTime(level, now + 1.6); bus.connect(out); bus.connect(wet);
-        list = parse(MUSIC[name].notes); at = 0; t0 = now + 0.5;
+        bus = ac.createGain(); bus.gain.setValueAtTime(0, t); bus.gain.linearRampToValueAtTime(1, t + 1.6); bus.connect(tuneG); bus.connect(wet);
+        list = parse(MUSIC[name].notes); at = 0; t0 = t + 0.5;
         if (!timer) timer = setInterval(pump, 160);
     }
+
+    /* ---------- записи ---------- */
+    /* Кодек добавляет в начало немного тишины: пропускаем её, чтобы звук не отставал от касания */
+    const trim = (b) => { const c = b.getChannelData(0), n = Math.min(c.length, 5000); let i = 0; while (i < n && Math.abs(c[i]) < 0.003) i++; return [b, i < n ? Math.max(0, i / b.sampleRate - 0.002) : 0]; };
+    async function unpack(set, to) { await Promise.all(Object.keys(set || {}).map(async (k) => { const v = (await Promise.all(set[k].map(Pack.decode))).filter(Boolean).map(trim); if (v.length) to[k] = v; })); return to; }
+
+    function sample(v, name, arg) {
+        const i = arg === undefined ? (turnOf[name] = ((turnOf[name] === undefined ? Math.floor(Math.random() * v.length) : turnOf[name]) + 1) % v.length) : arg % v.length;
+        const [b, lead] = v[i], s = ac.createBufferSource();
+        s.buffer = b; s.connect(fx); s.start(0, lead);
+    }
+    /* Зациклённая запись. from — откуда начать: у вальса сначала каденция арфы, а по кругу идёт только тема */
+    async function layer(d, to, fade, me) {
+        const b = d ? await Pack.decode(d.a) : null;
+        if (!b || now !== me) return false;
+        const s = ac.createBufferSource(), g = ac.createGain(), t = ac.currentTime + 0.05;
+        s.buffer = b; s.loop = true; s.loopStart = d.pre; s.loopEnd = d.pre + d.len;
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + (d.fade || fade));
+        s.connect(g); g.connect(to); s.start(t, d.from === undefined ? d.pre : d.from);
+        me.layers.push({ s, g }); return true;
+    }
+    function fadeOut(L, sec) { const t = ac.currentTime; L.forEach(({ s, g }) => { g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + sec); s.stop(t + sec + 0.1); }); }
+
+    async function start(name) {
+        if (now.name === name || !on) return;
+        fadeOut(now.layers, 1.8);
+        const me = now = { name, layers: [], fx: {} };
+        if (!name) { box(''); return; }
+        const p = Pack.load(`m-${name}`), play = async (d) => {
+            if (!d || now !== me) return false;
+            unpack(d.fx, me.fx); layer(d.air, airG, 2.5, me);
+            return layer(d.tune, tuneG, 1.2, me);
+        };
+        const d = await Promise.race([p, wait(3000)]), ok = await play(d);
+        if (now !== me) return;
+        if (ok) { box(''); return; }
+        box(SPARE[name]);
+        if (!d) p.then(play).then((late) => { if (late) box(''); }); // запись опоздала: шкатулка уступает ей место
+    }
+    /* Звук включён и разрешён: загрузить шумы и начать музыку */
+    let asked = false;
+    function ready() {
+        if (!on || !ac || ac.state !== 'running') return;
+        if (!asked) { asked = true; Pack.load('fx').then((d) => unpack(d && d.fx, REC)); }
+        start(want);
+    }
+    function mix() {
+        if (!ac) return;
+        const k = speech ? 2 : task ? 1 : 0, t = ac.currentTime, soft = speech ? 0.09 : 0.45;
+        tuneG.gain.setTargetAtTime(MIX.tune[k] * (speech && task ? 0.8 : 1), t, soft); airG.gain.setTargetAtTime(MIX.air[k], t, soft);
+    }
+
     return {
-        parse,
+        parse, spare: SPARE,
         get on() { return on; },
         /* Браузер разрешает звук только после касания */
-        unlock() { if (!ac && !boot()) return; if (ac.state !== 'running' && !document.hidden) ac.resume().then(() => { if (want !== song) start(want); }).catch(() => {}); else if (want !== song) start(want); },
-        music(name) { want = name; if (ac && ac.state === 'running') start(name); },
-        /* Под задачи музыка тише */
-        quiet(q) { level = q ? 0.42 : 1; if (bus) { const n = ac.currentTime; bus.gain.cancelScheduledValues(n); bus.gain.setValueAtTime(bus.gain.value, n); bus.gain.linearRampToValueAtTime(level, n + 0.8); } },
+        unlock() {
+            if (!ac) {
+                // иначе на айфоне с выключенным боковым звуком сайт молчит
+                try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* не поддерживается */ }
+                if (!boot()) return;
+            }
+            if (ac.state !== 'running' && !document.hidden) ac.resume().then(ready).catch(() => {}); else ready();
+        },
+        /* Музыка и голоса природы: dec, jan … jun, waltz */
+        music(name) { want = name; ready(); },
+        /* Пока решают задачу, музыка тише */
+        quiet(q) { task = q; mix(); },
+        /* Пока говорят — ещё тише */
+        duck(q) { speech = q; mix(); },
         birds(b) { birds = b; },
-        play(name, arg) { if (ac && on && ac.state === 'running') FX[name](ac.currentTime + 0.01, arg); },
-        set(v) { on = v; if (out) out.gain.setTargetAtTime(v ? VOL : 0, ac.currentTime, 0.05); },
+        play(name, arg) {
+            if (!ac || !on || ac.state !== 'running') return;
+            const v = now.fx[name] || REC[name];
+            if (v) sample(v, name, arg); else { const f = FX[name] || FX[ALIAS[name]]; if (f) f(ac.currentTime + 0.01, arg); }
+        },
+        set(v) { on = v; if (out) out.gain.setTargetAtTime(v ? 1 : 0, ac.currentTime, 0.05); if (v) ready(); else Voice.stop(); },
         hush(h) { if (!ac) return; if (h) ac.suspend(); else ac.resume().catch(() => {}); },
+        /* Для голоса: контекст, если звук сейчас слышен, и выход */
+        get ctx() { return ac && on && ac.state === 'running' ? ac : null; },
+        get vox() { return vox; },
+    };
+})();
+
+/* Озвучка. Реплика ищется по тексту, который виден на экране; ключи с @ — то, что только звучит.
+   Нет записи или звук выключен — всё идёт как раньше, молча. */
+const Voice = (() => {
+    const clips = {}, ready = new Map(); // ключ → { a: mp3, s: секунды, w: кто говорит, t: метки }; последние расшифрованные
+    let list = [], cur = null, turn = 0, ends = [], meter = null, wave = null, each = null, last = '';
+
+    function warm(k) {
+        if (!clips[k]) return Promise.resolve(null);
+        if (!ready.has(k)) { ready.set(k, Pack.decode(clips[k].a)); if (ready.size > 10) ready.delete(ready.keys().next().value); }
+        return ready.get(k);
+    }
+    function cut() {
+        if (!cur) return;
+        const { s, g, end } = cur, t = s.context.currentTime;
+        cur = null; s.onended = null; g.gain.setTargetAtTime(0, t, 0.02); s.stop(t + 0.12); end();
+    }
+    function finish() { list = []; each = null; Snd.duck(false); const e = ends; ends = []; e.forEach((f) => f()); UI.lips(); }
+    function stop() { turn++; cut(); if (list.length || ends.length) finish(); }
+
+    /* Проиграть одну запись до конца */
+    const play = (k, b, my) => new Promise((end) => {
+        const ac = Snd.ctx, s = ac.createBufferSource(), g = ac.createGain();
+        if (!meter || meter.context !== ac) { meter = ac.createAnalyser(); meter.fftSize = 1024; wave = new Uint8Array(1024); meter.connect(Snd.vox); }
+        s.buffer = b; s.connect(g); g.connect(meter);
+        // звонок или блокировка экрана могут остановить звук без события: не ждём вечно
+        const guard = setInterval(() => { if (ac.state === 'running' && ac.currentTime > t0 + b.duration + 1) go(); }, 700), t0 = ac.currentTime;
+        const go = () => { clearInterval(guard); if (cur && cur.s === s) cur = null; end(); };
+        cur = { s, g, t0, end: go, k }; s.onended = go;
+        Snd.duck(true); s.start(); UI.lips();
+        if (each && my === turn) each(k);
+    });
+
+    async function run(my, pause) {
+        if (pause) await wait(pause);
+        while (list.length && my === turn) {
+            const k = list[0];
+            for (let n = 0; n < 25 && !clips[k] && Pack.busy && my === turn; n++) await wait(100); // набор ещё загружается: подождём, но недолго
+            const b = my === turn && Snd.ctx ? await warm(k) : null;
+            if (my !== turn) return;
+            if (b && Snd.ctx) {
+                const w = clips[k].w;
+                // между репликами — вдох, между разными голосами подлиннее
+                if (last && last !== k) await wait(clips[last] && clips[last].w === w ? 130 : 280);
+                if (my !== turn) return;
+                await play(k, b, my); last = k;
+                if (my !== turn) return;
+            }
+            list.shift();
+        }
+        if (my === turn) finish();
+    }
+
+    /* Сказать реплики подряд, прервав прежние. pause — сколько подождать, onEach — кто сейчас звучит */
+    function say(keys, pause = 0, onEach = null) {
+        stop();
+        if (!Snd.on) return;
+        list = [].concat(keys).filter(Boolean); each = onEach; last = '';
+        if (list.length) run(turn, pause);
+    }
+    /* Добавить в очередь */
+    function add(keys) { if (list.length) list.push(...[].concat(keys)); else say(keys); }
+
+    return {
+        put: (d) => Object.assign(clips, d),
+        has: (k) => !!clips[k],
+        clip: (k) => clips[k] || null,
+        say, add, stop,
+        /* Расшифровать заранее, чтобы реплика началась сразу */
+        warm: (k) => { if (Snd.on) warm(k); },
+        /* Обещание: всё сказано или прервано */
+        done: () => new Promise((r) => { if (list.length) ends.push(r); else r(); }),
+        get busy() { return list.length > 0; },
+        /* Что звучит или вот-вот зазвучит */
+        get key() { return list[0] || ''; },
+        get who() { return cur && clips[cur.k] ? clips[cur.k].w : ''; },
+        /* Сколько секунд звучит текущая реплика */
+        get at() { return cur && Snd.ctx ? Snd.ctx.currentTime - cur.t0 : 0; },
+        /* Громкость голоса прямо сейчас, 0…1: по ней шевелятся усы */
+        get level() {
+            if (!cur || !meter) return 0;
+            meter.getByteTimeDomainData(wave);
+            let s = 0; for (let i = 0; i < wave.length; i += 2) { const v = (wave[i] - 128) / 128; s += v * v; }
+            return clamp(Math.sqrt((s * 2) / wave.length) * 4.5, 0, 1);
+        },
     };
 })();
 
@@ -1337,19 +1556,20 @@ ${n >= 4 ? `<g transform="translate(134 60) rotate(20)"><path d="M0 0C-16-18-26-
 }
 
 const UI = {
-    root: null, bar: null,
+    root: null, bar: null, raf: 0,
     icons: {
         on: '<svg viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff" d="M5 11h4l6-5v16l-6-5H5z"/><path d="M19 10.500c1.700 2 1.700 5 0 7M22 7.500c3.300 3.700 3.300 9.300 0 13"/></svg>',
         off: '<svg viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff" d="M5 11h4l6-5v16l-6-5H5z"/><path d="M19 11l6 6M25 11l-6 6"/></svg>',
+        ear: '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M4 11h4l6-5v16l-6-5H4z"/><path d="M18 10.500c1.700 2 1.700 5 0 7M21.500 7.500c3.300 3.700 3.300 9.300 0 13"/></svg>',
         del: '<svg viewBox="0 0 28 28" fill="none" stroke="#1d2a5c" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h14v16H10l-7-8zM14 11l6 6M20 11l-6 6"/></svg>',
     },
     init() {
         this.root = $('#ui');
         const b = $('#snd'), draw = () => { b.innerHTML = this.icons[Snd.on ? 'on' : 'off']; b.setAttribute('aria-label', Snd.on ? 'Выключить звук' : 'Включить звук'); };
-        b.addEventListener('click', () => { Snd.unlock(); Snd.set(!Snd.on); Store.d.sound = Snd.on; Store.save(); draw(); });
+        b.addEventListener('click', () => { Snd.unlock(); Snd.set(!Snd.on); Store.d.sound = Snd.on; Store.save(); draw(); if (Snd.on) Main.ahead(Store.d); });
         draw();
     },
-    clear() { this.root.innerHTML = ''; this.bar = null; Scene.rest(false); },
+    clear() { Voice.stop(); this.root.innerHTML = ''; this.bar = null; Scene.rest(false); },
     show(cls, html) { const e = el('div', cls, html); this.root.append(e); return e; },
     /* Нажатие: звук и защита от случайного двойного касания */
     tap(b, f, snd = 'tap') { let last = -1000; b.addEventListener('click', (e) => { if (e.timeStamp - last < 260) return; last = e.timeStamp; Snd.unlock(); if (snd) Snd.play(snd); f(e); }); return b; },
@@ -1358,23 +1578,47 @@ const UI = {
         const b = el('button', `pen${blue ? ' blue' : ''}`, `<span>${label}</span><svg viewBox="0 0 48 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L47 29q1 1 0 2L0 60z" fill="#f2cf9c"/><path d="M0 44L47 30.500q0 .3-.3.5L0 60z" fill="#d8a866"/><path d="M34 21L47 29q1 1 0 2l-13 8q3-9 0-18z" fill="${c[1]}"/><path d="M0 0l5 3.200q5 6 0 11.500H0z" fill="${c[0]}"/><path d="M0 14h3q7 7 6 16t-6 15H0z" fill="${c[1]}"/><path d="M0 44.500h5q4 6 0 12.300L0 60z" fill="${c[2]}"/></svg>`);
         return f ? this.tap(b, f) : b;
     },
-    toast(t) { $$('.toast', this.root).forEach((e) => e.remove()); const e = this.show('toast', t); setTimeout(() => e.remove(), 4600); },
+    /* Усы гнома шевелятся по громкости голоса */
+    lips() {
+        if (this.raf) return;
+        const f = () => {
+            const w = Voice.who, v = w === 'p' || w === 'all' ? Voice.level : 0;
+            $$('.gn', this.root).forEach((g) => g.style.setProperty('--m', v.toFixed(2)));
+            this.raf = Voice.busy ? requestAnimationFrame(f) : 0;
+        };
+        this.raf = requestAnimationFrame(f);
+    },
+    /* Реплика гнома вслух. Нет записи — просто пошевелит усами */
+    speak(gn, keys, pause) {
+        gn.classList.remove('talking');
+        if (!Snd.on || !keys.some(Voice.has)) { void gn.getBoundingClientRect(); gn.classList.add('talking'); }
+        Voice.say(keys, pause);
+    },
+    /* Подпись под музыкой: что сейчас играет */
+    caption(t) { const e = this.show('note', `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.500l11-2.300v13.600a3.300 3 0 1 1-2-2.700V7.500l-7 1.500v9.800a3.300 3 0 1 1-2-2.700z" fill="currentColor"/></svg><span>Чайковский. «${t}»</span>`); setTimeout(() => e.remove(), 6000); },
+    /* Кнопка «Прочитать вслух»: второе нажатие останавливает, чужую реплику перебивает */
+    ear(keys) {
+        const b = el('button', 'ear', this.icons.ear); b.setAttribute('aria-label', 'Прочитать вслух');
+        return this.tap(b, () => { const k = keys(); if (k.includes(Voice.key)) { Voice.stop(); return; } if (!Snd.on) $('#snd').click(); Voice.say(k); }, '');
+    },
+    toast(t) { Voice.say(t); $$('.toast', this.root).forEach((e) => e.remove()); const e = this.show('toast', t); setTimeout(() => e.remove(), 4600); },
 
     /* Разговор с гномом: реплики по одной, кнопка под ними. high — поднять картину, чтобы гном не загораживал таблички */
     talk(lines, last, n, high) {
         return new Promise((done) => {
             let i = -1;
+            $$('.note', this.root).forEach((n) => { n.classList.add('off'); setTimeout(() => n.remove(), 400); }); // подпись уступает место гному
             const e = this.show('talk up', `${gnomeSvg(n)}<div class="bub" aria-live="polite"></div>`), b = $('.bub', e), gn = $('.gn', e);
             const next = () => {
-                if (++i >= lines.length) { e.remove(); done(); return; }
+                if (++i >= lines.length) { Voice.stop(); e.remove(); done(); return; }
                 b.innerHTML = rich(lines[i]); b.classList.remove('fadein'); void b.offsetWidth; b.classList.add('fadein');
-                gn.classList.remove('talking'); void gn.getBoundingClientRect(); gn.classList.add('talking');
+                this.speak(gn, [lines[i]], i ? 0 : 250); Voice.warm(lines[i + 1]);
                 $('span', go).textContent = i === lines.length - 1 ? last : 'Дальше';
                 Scene.lift(e.offsetHeight - (high ? 8 : gn.getBoundingClientRect().height - 20));
             };
             const go = this.pen('Дальше', next);
             e.append(go);
-            let k = 0; gn.style.pointerEvents = 'auto'; gn.addEventListener('click', () => { Snd.unlock(); Snd.play('knock'); b.textContent = GNOME.pi[k++ % GNOME.pi.length]; gn.classList.remove('talking'); void gn.getBoundingClientRect(); gn.classList.add('talking'); });
+            let k = 0; gn.style.pointerEvents = 'auto'; gn.addEventListener('click', () => { const t = GNOME.pi[k++ % GNOME.pi.length]; Snd.unlock(); Snd.play('clink'); b.textContent = t; this.speak(gn, [t], 200); });
             next();
         });
     },
@@ -1388,10 +1632,15 @@ const UI = {
         const bar = this.bar = this.show('bar up', `<div class="row"><div class="ava">${gnomeSvg(i, true)}</div><div class="bub" aria-live="polite"></div></div>`), cheat = el('button', 'cheat', 'Списать'), bub = $('.bub', bar), gn = $('.gn', bar);
         const c = [['#e6eefb'], ['#e9f0fc'], ['#c9c98a'], ['#9ccc5e'], ['#7cc04e']][i][0]; bar.style.setProperty('--turf', c);
         const fit = () => w.style.setProperty('--bar', `${bar.offsetHeight}px`);
-        const say = (t) => { bub.innerHTML = rich(t); bub.classList.remove('popin'); void bub.offsetWidth; bub.classList.add('popin'); gn.classList.remove('talking'); void gn.getBoundingClientRect(); gn.classList.add('talking'); fit(); };
+        const show = (t) => { bub.innerHTML = rich(t); bub.classList.remove('popin'); void bub.offsetWidth; bub.classList.add('popin'); fit(); };
+        /* Реплика может состоять из нескольких записей: say('Верно!', 'Потому что…') */
+        let said = [];
+        const say = (...t) => { said = t; show(t.join(' ')); UI.speak(gn, t, 260); };
         this.root.append(cheat); const box = $('.box', w); let used = 0;
         const api = {
             el: w, box, say, fit,
+            /* Прочитать вслух другим голосом, не меняя реплику гнома */
+            read: (...keys) => Voice.add(keys),
             hints: task.hints || [], hint: null,
             cheat,
             /* Прокрутить лист ровно настолько, чтобы элемент был виден над полоской гнома */
@@ -1400,15 +1649,16 @@ const UI = {
                 if (Math.abs(d) > 1) w.scrollTo({ top: w.scrollTop + d, behavior: CALM ? 'auto' : 'smooth' });
             },
             /* Решено: реплика и кнопка «Дальше». focus — что оставить на виду */
-            win(t, focus) { cheat.hidden = true; say(t); return new Promise((f) => { const p = UI.pen('Дальше', () => f()); p.classList.add('popin'); bar.append(p); fit(); if (focus) setTimeout(() => api.see(focus), 80); }); },
+            win(t, focus) { cheat.hidden = true; say(...[].concat(t)); return new Promise((f) => { const p = UI.pen('Дальше', () => f()); p.classList.add('popin'); bar.append(p); fit(); if (focus) setTimeout(() => api.see(focus), 80); }); },
         };
         this.tap(cheat, () => {
             Store.d.cheats++; Store.save();
             const own = api.hint ? api.hint() : null, h = own || api.hints[Math.min(used, api.hints.length - 1)];
-            say(`${GNOME.cheat[Math.min(used, GNOME.cheat.length - 1)]} ${h}`); used++;
+            say(GNOME.cheat[Math.min(used, GNOME.cheat.length - 1)], h); used++;
         });
-        const talkTo = ['Красная ручка у вас, подсказки у меня.', 'Не торопитесь, рассада подождёт.', 'Если что, кнопка «Списать» наверху.', 'Рулетка у меня, считать вам.', 'Выберите цветок под клумбой и нажмите на лунку.'][i];
-        say(talkTo);
+        // сначала диктор читает задачу, потом слово берёт гном
+        show(GNOME.start[i]); said = [GNOME.start[i]]; Voice.say([task.lead, GNOME.start[i]], 700);
+        $('h2', w).append(this.ear(() => [api.ask || task.lead])); this.tap($('.ava', bar), () => { if (Voice.busy) Voice.stop(); else UI.speak(gn, said, 0); }, 'clink');
         setTimeout(() => { if (w.isConnected) Scene.rest(true); }, 900);
         return api;
     },
@@ -1463,6 +1713,8 @@ async function copyText(t) {
 /* Задачи: условия, ответы, реплики. Здесь нет ни рисования, ни кнопок, поэтому всё проверяется тестами. */
 const MONTHS = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь'];
 const MONTH_DAYS = [31, 28, 31, 30, 31, 30];
+/* Пётр Чайковский, «Времена года»: у каждого месяца своя пьеса */
+const PIECES = { feb: 'Масленица', mar: 'Песнь жаворонка', apr: 'Подснежник', may: 'Белые ночи', jun: 'Баркарола' };
 
 const GNOME = {
     intro: [
@@ -1479,6 +1731,8 @@ const GNOME = {
         ['Июнь, хозяйка! Пионы, розы, и шапке моей наконец не холодно.', 'Последняя табличка: «Кабачки делятся на всех, кроме нуля». Строго по учебнику.'],
     ],
     theorem: ['Осталась одна ромашка. На ней обычно гадают, но вы математик. Будем доказывать.'],
+    // первое слово на каждом листе
+    start: ['Красная ручка у вас, подсказки у меня.', 'Не торопитесь, рассада подождёт.', 'Если что, кнопка «Списать» наверху.', 'Рулетка у меня, считать вам.', 'Выберите цветок под клумбой и нажмите на лунку.'],
     // кнопка «Списать»
     cheat: ['Списываем? Я отвернулся.', 'Я ничего не видел.', 'Только никому.', 'Петрову не говорите.'],
     pi: ['3,14159265358979… Дальше не помню, шапка сползла.', 'Щекотно! У меня борода в форме числа пи.', 'Осторожно, я керамический.', 'Гном делится только на себя и на единицу. Я простой.'],
@@ -1505,6 +1759,8 @@ const NOTEBOOK = {
         4: 'Четвёрка? Петров третий раз пересчитывает ошибки.',
         5: 'Пятёрка! Значит, и правда Новый год.',
     },
+    // приписка Петрова после отметки; звучит его голосом
+    reply: { 2: 'Ну пожалуйста! Я всё исправлю!', 3: 'Тройка! Ура!', 4: 'Раз, два, три… Точно четвёрка?', 5: 'Пять? Мне?! Спасибо!' },
 };
 
 /* ---------- § 2. Устный зачёт ---------- Верный ответ первый, при показе варианты перемешиваются. */
@@ -1519,7 +1775,10 @@ const QUIZ = {
         { q: 'Вы посадили два куста кабачков. Сколько кабачков достанется соседям?', any: true, a: ['Все лишние', 'n + 1, где n — число соседей', 'Сколько унесут', 'Соседи уже не открывают'], x: 'Принимается! Здесь любой ответ верный: кабачков всегда на один больше, чем желающих.' },
     ],
     wrong: ['Двойку не ставлю, рука не поднимается. Ещё раз.', 'Красиво, но мимо.', 'Петров ответил так же.', 'Нет. Но сказано уверенно, уважаю.', 'Не сходится. Проверьте ещё раз.'],
-    right: ['Верно!', 'Так точно!', 'Безупречно.', 'Да!', 'Чистая работа.'],
+    right: ['Верно!', 'Так точно!', 'Безупречно.', 'Ровно половина!'],
+    // перед вторым, третьим, четвёртым и пятым вопросом
+    next: ['Следующий вопрос потеплее.', 'Дальше про рабочую силу.', 'Теперь про огурцы. Осторожно, коварный.', 'Последний. Самый дачный.'],
+    half: ['Лишнее я убрал.', 'Остался почти один вариант!', 'Здесь подходит любой ответ. Честное гномье.'],
     end: 'Зачёт! Печать настоящая, из картошки. Вырезал лично.',
 };
 
@@ -1534,6 +1793,7 @@ const MARKET = {
     draw: { tulip: ['tulip', '#e8344a'], mimosa: ['mimosa'], rose: ['rosa', '#e0486a'] },
     names: { tulip: 'тюльпан', mimosa: 'мимоза', rose: 'роза' },
     hints: ['Сложите все три строчки: каждый цветок посчитан дважды.', '230 + 350 + 300 = 880. Осталось поделить пополам.'],
+    empty: 'Сначала наберите число, потом «=».',
     win: '440! И цветов три, число нечётное. Дарить можно.',
     /* Умный ответ на неверное число */
     why(n) {
@@ -1581,6 +1841,12 @@ const BED = {
         [-1, 3, -1, -1],
     ],
     clash: ['Два одинаковых рядом. Поссорятся.', 'Тут уже растёт такой. Правило одно, и оно строгое.', 'Повтор! Красиво, но не по условию.'],
+    fixed: 'Этот уже прижился, не трогаем.',
+    last: 'Последняя лунка!',
+    full: 'Тут уже всё посажено.',
+    // подсказка сажает цветок сама
+    put: ['Мак сел на место.', 'Ромашка села на место.', 'Василёк сел на место.', 'Бархатец сел на место.'],
+    swap: ['Пересадил мак, стояло что-то не то.', 'Пересадил ромашку, стояло что-то не то.', 'Пересадил василёк, стояло что-то не то.', 'Пересадил бархатец, стояло что-то не то.'],
     win: 'Ни одного повтора. Эйлер снял бы шляпу. Я свою не могу, приклеена.',
     /* Клетки, которым мешает цветок f в (r, c) */
     foes(g, r, c, f) {
@@ -1613,14 +1879,15 @@ const Tasks = [
             if (b.classList.contains('bad') || !left) return;
             if (t.ok) { sh.say(t.say); if (!$('.fine', b)) { slip(); shake(b); b.append(el('span', 'fine popin', '+')); } return; }
             b.classList.add('bad'); Snd.play('pen'); buzz(20); left--;
-            sh.say(`${t.say}${left ? ` Осталось: ${left}.` : ''}`);
-            if (!left) setTimeout(grade, 1900);
+            if (left) sh.say(t.say, `Осталось: ${left}.`); else sh.say(t.say);
+            // дать гному договорить, но не держать дольше четырёх секунд
+            if (!left) wait(1900).then(() => Promise.race([Voice.done(), wait(4000)])).then(grade);
         }, ''));
         const grade = () => {
             sh.say(NOTEBOOK.found); Snd.play('ok'); sh.cheat.hidden = true;
             const m = el('div', 'marks popin', [2, 3, 4, 5].map((n) => `<button data-n="${n}" aria-label="Отметка ${n}">${n}</button>`).join(''));
             sh.box.append(m); setTimeout(() => sh.see(m), 60);
-            $$('button', m).forEach((b) => UI.tap(b, () => { Store.d.mark = +b.dataset.n; $('.work', sh.box).append(el('div', 'grade popin', b.dataset.n)); m.remove(); Snd.play('pen'); sh.win(NOTEBOOK.marks[b.dataset.n], $('.work', sh.box)).then(done); }, ''));
+            $$('button', m).forEach((b) => UI.tap(b, () => { Store.d.mark = +b.dataset.n; const n = b.dataset.n, w = $('.work', sh.box); w.append(el('div', 'grade popin', n)); m.remove(); Snd.play('pen'); w.append(el('p', 'kid popin', NOTEBOOK.reply[n])); sh.win(NOTEBOOK.marks[n], w).then(done); sh.read(NOTEBOOK.reply[n]); }, ''));
         };
     }),
 
@@ -1632,8 +1899,8 @@ const Tasks = [
             if (k) lead.hidden = true;
             sh.box.innerHTML = `<div class="fadein"><p class="qn">Вопрос ${k + 1} из ${QUIZ.list.length}</p><p class="qq">${rich(q.q)}</p><div class="${q.plans ? 'plans' : ''}">${order.map((v, j) => `<button class="opt" data-v="${v}"><b>${'АБВГ'[j]}</b>${q.plans ? planSvg(q.plans[v]) : ''}<span>${rich(q.a[v])}</span></button>`).join('')}</div></div>`;
             sh.el.scrollTop = 0;
-            const opts = $$('.opt', sh.box), left = [1, 2, 3], half = () => { const o = opts.filter((b) => b.dataset.v !== '0' && !b.disabled); if (q.any) return 'Здесь подходит любой ответ. Честное гномье.'; if (o.length > 1) { shuffle(o).slice(0, o.length - 1).forEach((b) => { b.disabled = true; b.classList.add('dim'); }); return 'Лишнее я убрал.'; } return 'Остался почти один вариант!'; };
-            sh.hint = half;
+            const opts = $$('.opt', sh.box), left = [1, 2, 3], half = () => { const o = opts.filter((b) => b.dataset.v !== '0' && !b.disabled); if (q.any) return QUIZ.half[2]; if (o.length > 1) { shuffle(o).slice(0, o.length - 1).forEach((b) => { b.disabled = true; b.classList.add('dim'); }); return QUIZ.half[0]; } return QUIZ.half[1]; };
+            sh.hint = half; sh.ask = q.q; sh.read(q.q); // вопрос гном читает вслух
             await new Promise((next) => opts.forEach((b) => UI.tap(b, () => {
                 const v = +b.dataset.v, joke = q.also && q.also[v];
                 if (v !== 0 && !q.any && !joke) { slip(); shake(b); b.disabled = true; b.classList.add('bad'); b.append(el('i', 'mk popin', '−')); sh.say(QUIZ.wrong[(k + left.length) % QUIZ.wrong.length]); left.pop(); return; }
@@ -1641,13 +1908,13 @@ const Tasks = [
                 opts.forEach((o) => { o.disabled = true; if (o !== b && !(joke && o.dataset.v === '0')) o.classList.add('dim'); else o.classList.add('good'); });
                 b.append(el('i', 'mk popin', '+'));
                 const last = k === QUIZ.list.length - 1;
-                sh.win(joke || (q.any ? q.x : `${QUIZ.right[k]} ${q.x}`), b).then(() => { $('.pen', UI.bar).remove(); if (!last) sh.cheat.hidden = false; next(); });
+                sh.win(joke || (q.any ? q.x : [QUIZ.right[k], q.x]), b).then(() => { $('.pen', UI.bar).remove(); if (!last) sh.cheat.hidden = false; next(); });
             }, '')));
-            if (k < QUIZ.list.length - 1) sh.say(['Следующий вопрос потеплее.', 'Дальше про рабочую силу.', 'Теперь про огурцы. Осторожно, коварный.', 'Последний. Самый дачный.'][k]);
+            if (k < QUIZ.list.length - 1) sh.say(QUIZ.next[k]);
         }
-        sh.box.innerHTML = ''; lead.hidden = false; lead.innerHTML = 'Пять вопросов из пяти.'; Snd.play('win');
+        sh.box.innerHTML = ''; sh.ask = QUIZ.end; lead.hidden = false; lead.innerHTML = 'Пять вопросов из пяти.'; Snd.play('win');
         sh.box.append(el('div', 'book', `<p><i>Предмет</i><span>дачная алгебра</span></p><p><i>Оценка</i><span class="red">зачёт</span></p><p><i>Принял</i><span>гном Пи</span></p><svg class="stamp popin" viewBox="0 0 160 160" aria-hidden="true"><defs><path id="sp" d="M80 80m-55 0a55 55 0 1 1 110 0a55 55 0 1 1-110 0"/></defs><g fill="none" stroke="#4a3fb5"><circle cx="80" cy="80" r="75" stroke-width="4"/><circle cx="80" cy="80" r="46" stroke-width="2"/></g><text fill="#4a3fb5" font-size="17.500" textLength="338"><textPath href="#sp">САДОВЫЙ ГНОМ • ДЛЯ ЗАЧЁТОВ •</textPath></text><path d="M56 68c1-8 6-10 13-10h40M72 58c0 16-2 32-9 44M94 58c-1 18-3 34 1 40 3 4 8 3 11-1" fill="none" stroke="#4a3fb5" stroke-width="7" stroke-linecap="round"/></svg>`));
-        setTimeout(() => Snd.play('knock'), 700);
+        setTimeout(() => Snd.play('stamp'), 700);
         await sh.win(QUIZ.end);
     },
 
@@ -1665,8 +1932,8 @@ const Tasks = [
             if (k === 'del') v = v.slice(0, -1); else if (k !== 'go') { if (v.length < 4 && !(v === '' && k === '0')) v += k; }
             box.textContent = v || '?';
             if (k !== 'go') return;
-            if (!v) { sh.say('Сначала наберите число, потом «=».'); return; }
-            if (+v === MARKET.total) { box.classList.add('yes'); Snd.play('win'); buzz(30); keys.remove(); removeEventListener('keydown', hw); sh.win(MARKET.win, ask).then(done); return; }
+            if (!v) { sh.say(MARKET.empty); return; }
+            if (+v === MARKET.total) { box.classList.add('yes'); Snd.play('win'); Snd.play('coins'); buzz(30); keys.remove(); removeEventListener('keydown', hw); sh.win(MARKET.win, ask).then(done); return; }
             slip(); shake(box); sh.say(MARKET.why(+v)); v = '';
         };
         const hw = (e) => { const k = /^\d$/.test(e.key) ? e.key : e.key === 'Backspace' ? 'del' : e.key === 'Enter' && !(document.activeElement && document.activeElement.tagName === 'BUTTON') ? 'go' : ''; if (k) { e.preventDefault(); press(k); } };
@@ -1715,19 +1982,19 @@ const Tasks = [
         };
         for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) { draw(r, c); UI.tap(at(r, c), () => {
             if (won) return;
-            if (BED.given[r][c] >= 0) { shake(at(r, c)); Snd.play('knock'); sh.say('Этот уже прижился, не трогаем.'); return; }
-            const same = g[r][c] === cur; g[r][c] = same ? -1 : cur; draw(r, c, true); Snd.play(same ? 'tap' : 'pop');
+            if (BED.given[r][c] >= 0) { shake(at(r, c)); Snd.play('knock'); sh.say(BED.fixed); return; }
+            const same = g[r][c] === cur; g[r][c] = same ? -1 : cur; draw(r, c, true); Snd.play(same ? 'dig' : 'plant');
             const bad = check(); if (won) return;
-            if (bad && !same) { slip(); sh.say(BED.clash[Store.d.slips % 3]); } else if (!bad) { const e = g.reduce((s, q) => s + q.filter((f) => f < 0).length, 0); if (e === 1) sh.say('Последняя лунка!'); }
+            if (bad && !same) { slip(); sh.say(BED.clash[Store.d.slips % 3]); } else if (!bad) { const e = g.reduce((s, q) => s + q.filter((f) => f < 0).length, 0); if (e === 1) sh.say(BED.last); }
         }, ''); }
         pal.forEach((b, f) => { b.append(kindPic(f, 58)); UI.tap(b, () => choose(f)); });
         choose(0);
         /* Подсказка сама сажает один верный цветок (или выкапывает неверный) */
         sh.hint = () => {
-            for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) if (g[r][c] >= 0 && g[r][c] !== sol[r][c]) { g[r][c] = sol[r][c]; draw(r, c, true); setTimeout(check, 30); return `Пересадил ${['мак', 'ромашку', 'василёк', 'бархатец'][sol[r][c]]}, стояло что-то не то.`; }
+            for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) if (g[r][c] >= 0 && g[r][c] !== sol[r][c]) { g[r][c] = sol[r][c]; draw(r, c, true); setTimeout(check, 30); Snd.play('plant'); return BED.swap[sol[r][c]]; }
             let best = null; for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) if (g[r][c] < 0) { const n = [0, 1, 2, 3].filter((f) => !BED.foes(g, r, c, f).length).length; if (!best || n < best[2]) best = [r, c, n]; }
-            if (!best) return 'Тут уже всё посажено.';
-            const [r, c] = best; g[r][c] = sol[r][c]; draw(r, c, true); setTimeout(check, 30); return `${['Мак сел', 'Ромашка села', 'Василёк сел', 'Бархатец сел'][sol[r][c]]} на место.`;
+            if (!best) return BED.full;
+            const [r, c] = best; g[r][c] = sol[r][c]; draw(r, c, true); setTimeout(check, 30); Snd.play('plant'); return BED.put[sol[r][c]];
         };
     }),
 ];
@@ -1750,33 +2017,37 @@ const Finale = {
                 <circle r="147" fill="#fff" opacity="0"/>${Array.from({ length: N }, (_, i) => `<g class="pt" data-i="${i}"><g transform="rotate(${((i * 360) / N).toFixed(2)})"><path d="M0-20C${-w * 1.05}-52 ${-w * 1.12}-128 ${-w * 0.42}-140Q0-133 ${w * 0.42}-140C${w * 1.12}-128 ${w * 1.05}-52 0-20z" fill="url(#dp)" stroke="#a9bbe2" stroke-width="1.500"/><path d="M${-w * 0.22}-48Q${-w * 0.3}-90 ${-w * 0.2}-118M${w * 0.22}-48Q${w * 0.3}-90 ${w * 0.2}-118" fill="none" stroke="#c9d6f0" stroke-width="1.500"/></g></g>`).join('')}
                 <circle r="40" fill="url(#dc)" stroke="#c97806" stroke-width="1.500"/>${Array.from({ length: 90 }, (_, i) => { const q = 36 * Math.sqrt((i + 0.5) / 90), t = i * 2.39996; return `<circle cx="${(Math.cos(t) * q).toFixed(1)}" cy="${(Math.sin(t) * q).toFixed(1)}" r="2" fill="${i % 3 ? '#b86a04' : '#fff0a0'}" opacity=".6"/>`; }).join('')}</svg>`;
             const svg = $('svg', e), pts = $$('.pt', svg); let k = 0;
+            Voice.say('@theorem', 500); CONFIG.love.slice(0, 2).forEach(Voice.warm);
             const pluck = (i) => {
                 let p = pts[i]; if (!p || p.dataset.off) p = pts.find((q) => !q.dataset.off); if (!p) return;
                 p.dataset.off = 1; const a = (p.dataset.i / N) * 360, s = Math.sin((a * Math.PI) / 180);
                 p.style.transform = `translate(${(s * 60 + (Math.random() - 0.5) * 60).toFixed(0)}px, 260px) rotate(${(s * 80 + 30).toFixed(0)}deg)`; p.style.opacity = 0;
                 Snd.unlock(); Snd.play('petal', k); buzz(12);
-                say.innerHTML = `<span class="popin">${rich(esc(CONFIG.love[k]))}</span>`; k++;
-                if (k === N) setTimeout(end, 1500);
+                say.innerHTML = `<span class="popin">${rich(esc(CONFIG.love[k]))}</span>`; Voice.say(CONFIG.love[k], 120); k++;
+                if (k < N) Voice.warm(CONFIG.love[k]); else wait(1500).then(() => Promise.race([Voice.done(), wait(2500)])).then(end);
             };
             let last = -1000;
             svg.addEventListener('click', (ev) => { if (ev.timeStamp - last < 220) return; last = ev.timeStamp; const t = ev.target.closest('.pt'); pluck(t ? +t.dataset.i : pts.findIndex((q) => !q.dataset.off)); });
             const end = () => {
-                Snd.play('win'); $('.flower', e).style.pointerEvents = 'none';
+                Snd.play('win'); if (N === 13) Voice.say('@qed', 500); $('.flower', e).style.pointerEvents = 'none';
                 say.innerHTML = `<span class="popin" style="font:500 20px/28px var(--tx)">${N} ${plural(N, 'лепесток', 'лепестка', 'лепестков')}, проверены все. Ни одного «не любят». <b style="font:900 23px/28px var(--hd);white-space:nowrap">Ч. т. д.</b></span>`;
-                const b = UI.pen('Дальше', () => { e.remove(); done(); }); b.classList.add('popin'); e.append(b);
+                const b = UI.pen('Дальше', () => { Voice.stop(); e.remove(); done(); }); b.classList.add('popin'); e.append(b);
             };
         });
     },
 
     /* Сад расцветает словом МАМА, таблички складываются в код */
     async code() {
-        Scene.lift(92, 1.42); Scene.signs(false); await wait(700);
+        Scene.lift(92, 1.42); Scene.signs(false); Snd.quiet(false); Snd.music('waltz'); Voice.warm('@code'); await wait(700);
         Scene.mama(true); for (let i = 0; i < 16; i++) setTimeout(() => Snd.play('pop'), 250 + i * 150);
         await wait(4300);
         return new Promise((done) => {
-            const e = UI.show('final top', `<div class="code fadein"><small>Код собран</small>${CONFIG.code.map((w, i) => `<b class="popin" style="animation-delay:${0.3 + i * 0.35}s">${esc(w)}</b>`).join(' ')}</div>`);
-            CONFIG.code.forEach((_, i) => setTimeout(() => Snd.play('knock'), 330 + i * 350));
-            setTimeout(() => { Snd.play('win'); const f = UI.show('final up', ''); f.append(UI.pen('За грамотой!', () => { e.remove(); f.remove(); done(); })); }, 700 + CONFIG.code.length * 350);
+            // слова появляются вместе с голосом: метки времени лежат рядом с записью
+            const c = Snd.ctx && Voice.clip('@code'), n = CONFIG.code.length, at = c && c.t && c.t.length === n ? c.t.map((t) => t + 0.15) : CONFIG.code.map((_, i) => 0.3 + i * 0.35);
+            const e = UI.show('final top', `<div class="code fadein"><small>Код собран</small>${CONFIG.code.map((w, i) => `<b class="popin" style="animation-delay:${at[i].toFixed(2)}s">${esc(w)}</b>`).join(' ')}</div>`);
+            if (c) Voice.say('@code', 150);
+            at.forEach((t) => setTimeout(() => Snd.play('knock'), t * 1000 + 30));
+            setTimeout(() => { Snd.play('win'); const f = UI.show('final up', ''); f.append(UI.pen('За грамотой!', () => { Voice.stop(); e.remove(); f.remove(); done(); })); }, at[n - 1] * 1000 + (c ? 900 : 750));
         });
     },
 
@@ -1795,44 +2066,59 @@ const Finale = {
     },
 
     diploma(fresh) {
-        UI.clear(); Scene.lift(92, 1.42); Scene.mama(true); Scene.signs(false);
+        UI.clear(); Scene.lift(92, 1.42); Scene.mama(true); Scene.signs(false); Snd.quiet(false); Snd.music('waltz');
         const d = Store.d; d.won = true; Store.save();
         const cheats = d.cheats ? `Списано: ${d.cheats} ${plural(d.cheats, 'раз', 'раза', 'раз')}. Никому не скажем` : 'Списано: ни разу. Проверено гномом';
         const w = UI.show('wrap', `<div class="dip up"><div class="paper"><h2>Похвальная грамота</h2><p>награждается</p><p class="nm">${esc(CONFIG.name)}</p><p>за пять решённых задач, одну доказанную теорему и лето посреди зимы</p>
             <div class="kod"><small>Код от подарка</small><b>${esc(CONFIG.codeText)}</b></div>
             <div class="st"><span>${cheats}.<br>Поведение примерное.</span><span class="five">5+</span></div>
             <div class="sgn"><span><i>Пи</i>садовый гном</span><span><i>Петров</i>7 «Б» класс</span></div><p class="dt">Дача, 1 июня 2027 года</p></div>
-            <div class="send"></div><div class="wish"><h3>${esc(CONFIG.finalTitle)}</h3><p>${rich(esc(CONFIG.finalText))}</p><p class="sg">${esc(CONFIG.sign)}</p></div><button class="link walk">Погулять по саду</button><button class="link again">Решить ещё раз</button></div>`);
+            <div class="send"></div><div class="wish"><h3>${esc(CONFIG.finalTitle)}</h3><p>${rich(esc(CONFIG.finalText))}</p><p class="sg">${esc(CONFIG.sign)}</p></div><button class="link walk">Погулять по саду</button><button class="link again">Решить ещё раз</button><a class="link from" href="audio/authors.txt" target="_blank" rel="noopener">Чья музыка и голоса</a></div>`);
         this.frame($('.paper', w));
         const send = UI.pen('Отправить код', async () => {
+            Voice.stop();
             const text = `Все задачи решены! Мой код: «${CONFIG.codeText}»`;
             if (navigator.share) { try { await navigator.share({ text }); Snd.play('win'); UI.toast('Готово! Теперь можно пить чай.'); return; } catch (x) { if (x && x.name === 'AbortError') return; } }
             UI.toast(await copyText(text) ? 'Код скопирован. Вставьте его в сообщение и отправьте.' : 'Скопировать не вышло. Сфотографируйте грамоту и пришлите фото.');
         });
         $('.send', w).append(send);
-        UI.tap($('.walk', w), () => { w.hidden = true; $$('.toast').forEach((t) => t.remove()); const b = UI.show('final fadein', ''); b.append(UI.pen('К грамоте', () => { b.remove(); w.hidden = false; }, true)); });
-        UI.tap($('.again', w), () => { Store.reset(); Snd.music('winter'); Snd.birds(0); Scene.jump(0); Main.start(); });
+        UI.tap($('.walk', w), () => { Voice.stop(); w.hidden = true; $$('.toast').forEach((t) => t.remove()); const b = UI.show('final fadein', ''); b.append(UI.pen('К грамоте', () => { b.remove(); w.hidden = false; }, true)); });
+        UI.tap($('.again', w), () => { Store.reset(); Scene.jump(0); Main.start(); });
         if (fresh) Snd.play('win');
+        // грамоту зачитывают вслух; другое имя в настройках — читают без имени
+        const told = d.cheats ? '@cheat' : '@clean';
+        Voice.say([CONFIG.name === 'Людмила' ? '@dip' : '@dipx', told, '@petrov', '@wish', '@send'], fresh ? 1600 : 700, (k) => { if (fresh && k === told) Snd.play('clap'); });
     },
 };
 
 /* Ход подарка: обложка → письмо → гном → пять месяцев → теорема → код → грамота. */
 const Main = {
-    song: (n) => (n < 2 ? 'winter' : n < 4 ? 'spring' : 'summer'),
-    air(n) { Snd.music(this.song(n)); Snd.birds(n >= 2 ? 1 : 0); $('meta[name=theme-color]').content = ['#121d54', '#659bde', '#54a0e6', '#5faeeb', '#5daae5', '#57a4e7'][n]; },
+    songs: ['jan', 'feb', 'mar', 'apr', 'may', 'jun'],
+    /* Музыка, голоса природы и цвет полоски браузера: у каждого месяца свои */
+    air(n, song = this.songs[n]) { Snd.music(song); Snd.birds(n >= 2 ? 1 : 0); $('meta[name=theme-color]').content = ['#121d54', '#659bde', '#54a0e6', '#5faeeb', '#5daae5', '#57a4e7'][n]; },
 
     start() {
         const d = Store.d;
-        UI.clear(); Scene.lift(0); this.air(d.done);
-        if (d.done === 5 && d.theorem) { Scene.mama(true); Scene.signs(false); Scene.lift(100, 1.42); }
-        const all = d.done === 5 && d.theorem, w = Math.min($('#app').clientWidth - 28, 400);
+        const all = d.done === 5 && d.theorem;
+        UI.clear(); Scene.lift(0); this.air(d.done, all ? 'waltz' : d.done ? undefined : 'dec');
+        if (all) { Scene.mama(true); Scene.signs(false); Scene.lift(100, 1.42); }
+        this.ahead(d);
+        const w = Math.min($('#app').clientWidth - 28, 400);
         const e = UI.show('title', `<h1></h1><p>${all ? '' : d.done === 5 ? 'Лето наступило!' : d.done ? `${MONTHS[d.done]} ждёт решения` : 'До лета пять месяцев.<br>Или пять задач.'}</p><div class="low"></div>`);
         $('h1', e).append(UI.logo(w, d.done >= 3));
         const low = $('.low', e);
         low.append(UI.pen(all ? 'Открыть грамоту' : d.met ? 'Продолжить' : 'Открыть', () => { e.remove(); if (all) Finale.diploma(); else this.run(); }));
+        if (!all && Pack.has('v-intro')) low.append(el('p', 'loud', `${UI.icons.ear}<span>Лучше со звуком: гном говорящий</span>`));
         // прогресс стирается только со второго касания
         if (d.met && !all) { let sure = false; const b = UI.tap(el('button', 'link', 'Начать сначала'), () => { if (!sure) { sure = true; b.textContent = 'Стереть всё и начать?'; return; } Store.reset(); Scene.jump(0); this.start(); }); low.append(b); }
-        if (d.won && !all) low.append(UI.tap(el('button', 'link', 'Открыть грамоту'), () => { Scene.jump(5); this.air(5); Finale.diploma(); }));
+        if (d.won && !all) low.append(UI.tap(el('button', 'link', 'Открыть грамоту'), () => { Scene.jump(5); this.air(5, 'waltz'); Finale.diploma(); }));
+    },
+
+    /* Загрузить заранее то, что понадобится следующим */
+    ahead(d) {
+        if (d.done === 5) { Pack.later('fx', ...(d.theorem ? [] : ['v-jun', 'm-jun', 'v-all']), 'v-fin', 'm-waltz'); return; }
+        const m = this.songs[d.done];
+        if (!d.met) Pack.later('v-intro', 'fx', 'm-dec', 'v-jan', 'm-jan', 'v-all'); else Pack.later('fx', `v-${m}`, d.done ? `m-${m}` : 'm-dec', 'v-all', `m-${m}`);
     },
 
     async run() {
@@ -1855,16 +2141,21 @@ const Main = {
 
     letter() {
         return new Promise((done) => {
-            const w = UI.show('wrap', `<div class="sheet letter up"><p class="hi">Мама, привет!</p>${CONFIG.letter.map((t) => `<p>${rich(esc(t))}</p>`).join('')}<p class="sg">${esc(CONFIG.sign)}</p></div>`);
+            const w = UI.show('wrap', `<div class="sheet letter up"><p class="hi">${esc(CONFIG.hello)}</p>${CONFIG.letter.map((t) => `<p>${rich(esc(t))}</p>`).join('')}<p class="sg">${esc(CONFIG.sign)}</p></div>`);
             Snd.play('page');
-            $('.sheet', w).append(UI.pen('Дальше', () => { w.remove(); done(); }));
+            $('.sheet', w).append(UI.pen('Дальше', () => { Voice.stop(); w.remove(); done(); }));
+            // письмо читает гном: он выглядывает снизу, а строка, которая звучит, подсвечена
+            if (Pack.has('v-intro')) $('.sheet', w).append(el('div', 'peek up', gnomeSvg(0, true)));
+            const text = [CONFIG.hello, ...CONFIG.letter, CONFIG.sign], ps = $$('.letter p', w), mark = (k) => ps.forEach((p, i) => p.classList.toggle('now', text[i] === k));
+            Voice.say(['@mail', ...text], 900, mark); Voice.done().then(() => mark(''));
         });
     },
 
     async month(i) {
         const TASK = [NOTEBOOK, QUIZ, MARKET, FENCE, BED][i], d = Store.d;
         Snd.play('page'); Snd.quiet(true); this.air(i);
-        const sh = UI.sheet(i, TASK);
+        const sh = UI.sheet(i, TASK), next = this.songs[i + 1];
+        Pack.later(`v-${this.songs[i]}`, 'v-all', `v-${next}`, `m-${next}`, ...(i === 4 ? ['v-fin', 'm-waltz'] : []));
         setTimeout(() => Scene.prepare(i + 1), 1200);
         await Tasks[i](sh);
         d.done = i + 1; Store.save();
@@ -1876,10 +2167,12 @@ const Main = {
         UI.clear(); Scene.lift(200); Snd.quiet(false);
         const cal = await UI.calendar(i, () => {});
         this.air(i + 1);
+        // музыку объявляют как на концерте
+        const song = this.songs[i + 1]; UI.caption(PIECES[song]); Voice.say(`@${song}`, 500);
         for (let k = 0; k < 14; k++) setTimeout(() => Snd.play(k % 3 && i < 3 ? 'drip' : 'pop'), 500 + k * 190);
         setTimeout(() => { Scene.reveal(i); Snd.play('knock'); }, CALM ? 700 : 2700);
         await Scene.go(i + 1);
-        await wait(250);
+        await Promise.race([Voice.done(), wait(2500)]); await wait(250);
         await UI.talk(GNOME.rewards[i], i < 4 ? MONTHS[i + 1] : 'Лето!', i + 1, i > 1);
         cal.remove();
     },
