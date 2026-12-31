@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#121d54">
+<meta name="color-scheme" content="light dark">
 <meta name="format-detection" content="telephone=no">
 <title>заДАЧА</title>
 <meta name="description" content="До лета пять месяцев. Или две задачи.">
@@ -81,8 +82,8 @@ sup { font-size: .64em; line-height: 0; vertical-align: .62em; }
 .title { top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; padding: calc(var(--st) + max(50px, 7vh)) 20px calc(var(--sb) + 24px); text-align: center; color: #fff; }
 .title canvas { display: block; margin: 0 auto; max-width: 100%; }
 .title h1 { width: 100%; font-size: 0; }
-.title.new { padding-top: calc(var(--st) + max(30px, 4.500vh)); } .title .ny { margin: -12px 0 0; font: 400 min(44px, 11.300vw)/1.2 var(--pen); } .title.new p:nth-child(3) { margin-top: 0; font-size: max(15px, min(17px, 4.300vw)); } .title.new p:nth-child(3) span { display: inline-block; white-space: nowrap; } .title p { margin-top: 6px; font-size: 20px; text-shadow: 0 1px 8px #0c1540, 0 0 3px #0c1540; }
-.title .low { margin-top: auto; width: 100%; max-width: 360px; }
+.title.new { padding-top: calc(var(--st) + max(30px, 4.500vh)); } .title .ny { margin: -12px 0 0; font: 400 min(44px, 11.300vw)/1.2 var(--pen); } .title p { margin-top: 6px; font-size: 20px; text-shadow: 0 1px 8px #0c1540, 0 0 3px #0c1540; }
+.title .low { margin-top: auto; width: 100%; max-width: 360px; } .title .low p { margin: 0 0 14px; font-size: 21px; line-height: 29px; } .title .low span { display: inline-block; white-space: nowrap; }
 .title .link { margin-top: 8px; color: #fff; text-shadow: 0 1px 6px #0c1540, 0 0 3px #0c1540; }
 
 /* ---------- тетрадный лист ---------- */
@@ -125,12 +126,12 @@ sup { font-size: .64em; line-height: 0; vertical-align: .62em; }
 .letter .hi { font-size: 34px; margin-bottom: 8px; }
 .letter p { transition: color .3s; } .letter p.now { color: #b3122a; }
 .letter .peek { position: absolute; right: 44px; bottom: 0; width: 118px; height: 112px; overflow: hidden; animation-delay: .8s; } .peek .gn { display: block; width: 118px; height: 136px; } .sheet.letter { padding-bottom: 134px; }
-.letter .sg { text-align: right; font-size: 30px; }
+.letter .sg { text-align: right; }
 .letter .pen { margin-top: 20px; }
 
 /* ---------- § 1 тетрадь ---------- */
 .work { position: relative; margin: 14px -20px 0 -6px; padding: 12px 10px 14px 12px; background: linear-gradient(90deg, transparent calc(100% - 27px), #f6b6ba calc(100% - 27px), #f6b6ba calc(100% - 25.5px), transparent calc(100% - 25.5px)), #fffef8; box-shadow: 0 1px 2px rgba(40, 50, 90, .3), 0 7px 18px rgba(40, 50, 90, .2); transform: rotate(-.5deg); }
-.work .cap { padding-right: 60px; font: 400 21px/27px var(--kid); color: var(--blue); }
+.work .cap span { display: block; } .work .cap { padding-right: 60px; font: 400 21px/27px var(--kid); color: var(--blue); }
 .ex { position: relative; display: flex; align-items: center; width: 100%; min-height: 53px; border-top: 1px solid #dfe6f4; text-align: left; font: 400 min(26px, 6.9vw)/32px var(--kid); color: var(--blue); white-space: nowrap; }
 .ex .num { flex: none; width: 30px; font-size: .78em; color: #7f8fd0; }
 .ex .tx { position: relative; }
@@ -149,12 +150,13 @@ sup { font-size: .64em; line-height: 0; vertical-align: .62em; }
 .marks button { width: 22.500%; height: 64px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 2px #e79aa2, 0 2px 0 #e79aa2; font: 400 46px/58px var(--pen); color: var(--red); }
 
 /* ---------- § 2 букет ---------- */
+.pick { margin-top: 2px; } .tags.call .tag:not([disabled]) { animation: popin .45s cubic-bezier(.2, 1.5, .4, 1); }
 .eq { display: flex; align-items: center; height: 68px; border-bottom: 1px dashed #c3d0ec; font: 900 27px/30px var(--hd); font-feature-settings: "lnum"; white-space: nowrap; }
 .eq canvas { flex: none; } .eq u { flex: none; width: 24px; text-decoration: none; text-align: center; color: #5b6ba6; } .eq span { margin-left: 8px; }
 .eq.ask { border: 0; height: 78px; margin-top: 2px; }
 .eq .box { min-width: 86px; height: 50px; padding: 0 10px; margin-left: 6px; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 2.500px var(--blue); font: 400 36px/48px var(--kid); color: var(--blue); text-align: center; }
 .eq .box.yes { box-shadow: inset 0 0 0 2.500px #46a04a; background: #e3f6df; }
-.tags { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 10px 8px; margin: 10px -22px 0 -4px; }
+.tags { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 10px 8px; margin: 8px -22px 0 -4px; }
 .tag { position: relative; height: 62px; padding: 0 6px 4px 28px; font: 400 min(28px, 7vw)/58px var(--kid); color: var(--blue); white-space: nowrap; filter: drop-shadow(0 2px 2px rgba(40, 50, 90, .3)); transition: opacity .3s; }
 .tag svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; } .tag path { fill: #fff3b8; stroke: #d9a93a; stroke-width: 2; vector-effect: non-scaling-stroke; }
 .tag i { position: absolute; left: 12px; top: 50%; width: 11px; height: 11px; margin-top: -6px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 2px #d9a93a; } .tag span { position: relative; }
@@ -167,7 +169,7 @@ sup { font-size: .64em; line-height: 0; vertical-align: .62em; }
 .seven .card { position: relative; z-index: 1; padding: 11px 10px 13px; border-radius: 6px; background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0/14px 14px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 1px 0/14px 14px, var(--paper); box-shadow: 0 4px 18px rgba(10, 20, 60, .3); }
 .seven h2 { font: 900 min(27px, 6.900vw)/33px var(--hd); color: var(--red); white-space: nowrap; } .seven .card p { font-size: min(17px, 4.300vw); line-height: 24px; color: #5b6ba6; white-space: nowrap; }
 .seven .card:first-child { margin-right: 52px; } .seven .flower { flex: 1; min-height: 200px; display: flex; align-items: center; justify-content: center; }
-.seven .flower svg { width: 100%; height: 100%; max-height: 400px; overflow: visible; cursor: pointer; touch-action: manipulation; }
+.seven .flower svg { width: 100%; height: 100%; max-height: 400px; overflow: visible; cursor: pointer; touch-action: none; }
 .seven .orb { transition: transform 1.5s cubic-bezier(.45, 0, .45, 1); } .seven .pt { transition: transform 1.5s cubic-bezier(.2, .7, .4, 1), opacity .5s 1s; }
 .seven .away { transform: rotate(330deg); pointer-events: none; } .seven .away .pt { transform: translate(0, -74px) scale(.6); opacity: 0; }
 .seven .say { min-height: 126px; display: flex; align-items: center; justify-content: center; font: 900 min(26px, 6.800vw)/33px var(--hd); }
@@ -177,21 +179,21 @@ sup { font-size: .64em; line-height: 0; vertical-align: .62em; }
 .final { bottom: 0; padding: 0 14px calc(var(--sb) + 18px); text-align: center; }
 .final.top { top: calc(var(--st) + 62px); bottom: auto; padding-bottom: 0; }
 .code { padding: 14px 16px 18px; border-radius: 6px; background: rgba(253, 254, 255, .96); box-shadow: 0 6px 24px rgba(10, 20, 60, .35); }
-.code small { display: block; font-size: 18px; color: #5b6ba6; } .code b { display: inline-block; margin: 3px 2px; font: 900 min(25px, 6.200vw)/32px var(--hd); color: var(--ink); }
+.code small { display: block; font-size: 18px; color: #5b6ba6; } .code p { margin-top: 7px; font-size: 18px; line-height: 25px; } .code b { display: inline-block; margin: 3px 2px; font: 900 min(25px, 6.200vw)/32px var(--hd); color: var(--ink); }
 .final .pen { margin-top: 12px; }
 .post { margin: calc(var(--st) + 60px) 10px 0; padding-bottom: calc(var(--sb) + 26px); text-align: center; }
-.post .paper { position: relative; padding: 78px 34px 58px; border-radius: 4px; background: #fffdf4; box-shadow: 0 10px 34px rgba(10, 20, 60, .4); }
+.post .paper { position: relative; padding: 92px 30px 88px; border-radius: 6px; background: #fffdf4; box-shadow: 0 10px 34px rgba(10, 20, 60, .4); }
 .post canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
-.post h2 { font: 900 min(33px, 8.500vw)/1.16 var(--hd); color: var(--red); }
-.post .tx { margin-top: 14px; font: 600 27px/34px var(--let); color: #28399e; } .post .sg { margin: 8px 6px 0 0; font: 600 32px/38px var(--let); color: #28399e; text-align: right; }
-.post .sgn { display: flex; justify-content: space-between; margin-top: 10px; font-size: 15px; line-height: 20px; color: #5b6ba6; } .post .sgn i { display: block; height: 32px; font: 400 27px/32px var(--pen); color: var(--blue); }
-.post .kod { margin: 20px -8px 0; padding: 11px 10px 14px; border: 2.500px solid var(--red); border-radius: 8px; background: #fff; } .post .kod small { display: block; font-size: 17px; line-height: 23px; color: #5b6ba6; } .post .kod b { font: 900 min(27px, 7vw)/1.24 var(--hd); -webkit-user-select: all; user-select: all; }
-.post .send { position: -webkit-sticky; position: sticky; bottom: calc(var(--sb) + 10px); z-index: 2; }
-.post .pen { margin-top: 16px; height: 66px; } .post .pen svg { height: 66px; } .post .more { margin-top: 14px; padding: 5px 0 7px; border-radius: 14px; background: rgba(18, 52, 30, .62); } .post .link { display: block; width: max-content; margin: 0 auto; color: #fff; } .post .from { font-size: 16px; }
+.post h2 { position: relative; font: 900 min(34px, 8.800vw)/1.16 var(--hd); color: var(--red); }
+.post .tx { position: relative; margin-top: 3px; font: 600 min(30px, 7.800vw)/1.24 var(--let); color: #28399e; } .post h2 + .tx { margin-top: 13px; } 
+/* подписи: у каждого свой почерк */
+.post .sg { position: relative; margin: 12px -6px 0; color: #28399e; } .post .sg span { display: inline-block; margin: 0 11px; font: 600 min(37px, 9.800vw)/42px var(--let); transform: rotate(-4deg); }
+.post .sg span:nth-child(2) { font: 400 min(33px, 8.800vw)/42px var(--pen); color: #7a2a8c; transform: rotate(-2deg); } .post .sg span:nth-child(3) { font: 400 min(31px, 8.200vw)/40px var(--kid); color: #c2352f; transform: rotate(5deg); }
+.post .more { margin-top: 14px; padding: 5px 0 7px; border-radius: 6px; background: rgba(255, 253, 244, .93); box-shadow: 0 4px 18px rgba(10, 20, 60, .3); } .post .link { display: block; width: max-content; margin: 0 auto; color: var(--ink); } .post .from { font-size: 16px; }
 .note { z-index: 4; bottom: calc(var(--sb) + 30px); display: flex; align-items: center; justify-content: center; margin: 0 auto; width: max-content; max-width: 92%; padding: 9px 17px 10px 13px; border-radius: 22px; background: rgba(16, 26, 78, .72); color: #fff; font-size: 18px; font-size: min(18px, 4.6vw); line-height: 25px; white-space: nowrap; animation: note 6s both; pointer-events: none; } .note.off { animation: noteoff .35s both; } @keyframes noteoff { from { opacity: 1; } to { opacity: 0; } } .note svg { flex: none; width: 22px; height: 22px; margin-right: 9px; } @keyframes note { 0% { opacity: 0; transform: translateY(14px); } 9%, 86% { opacity: 1; transform: none; } 100% { opacity: 0; } }
-.toast { z-index: 30; bottom: calc(var(--sb) + 26px); margin: 0 auto; width: max-content; max-width: 88%; padding: 12px 18px; border-radius: 14px; background: rgba(20, 28, 70, .95); color: #fff; font-size: 18px; line-height: 25px; text-align: center; animation: toast 4.500s both; pointer-events: none; } @keyframes toast { 0% { opacity: 0; transform: translateY(20px); } 6%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 
-@media (max-height: 620px) { .talk .gn { width: 96px; height: 132px; margin-bottom: -13px; } .talk .bub::before { left: 90px; } .talk .bub { font-size: 19px; line-height: 27px; padding: 13px 16px 14px; } .cal { transform: translateX(19px) scale(.74); } .title { padding-top: calc(var(--st) + 44px); } .eq { height: 52px; } .eq.ask { height: 60px; } .tag { height: 54px; line-height: 50px; } .seven .say { min-height: 98px; font-size: 22px; line-height: 28px; } .seven .card:first-child { padding: 7px 12px 8px; } .pen { height: 56px; } .pen svg { height: 56px; } }
+@media (max-height: 700px) { .eq { height: 52px; } .eq.ask { height: 60px; } .tag { height: 54px; line-height: 50px; } .ex { min-height: 47px; } .work { margin-top: 10px; padding-top: 8px; } .work .cap span { display: none; } }
+@media (max-height: 620px) { .talk .gn { width: 96px; height: 132px; margin-bottom: -13px; } .talk .bub::before { left: 90px; } .talk .bub { font-size: 19px; line-height: 27px; padding: 13px 16px 14px; } .cal { transform: translateX(19px) scale(.74); } .title { padding-top: calc(var(--st) + 44px); } .seven .say { min-height: 98px; font-size: 22px; line-height: 28px; } .seven .card:first-child { padding: 7px 12px 8px; } .pen { height: 56px; } .pen svg { height: 56px; } }
 @media (max-width: 374px) { .eq { font-size: 25px; } .eq canvas { width: 46px !important; height: 46px !important; } .eq u { width: 20px; } .eq span { margin-left: 5px; } .eq .box { min-width: 74px; padding: 0 6px; } }
 @media (max-width: 359px) { .seven h2 { font-size: 19px; line-height: 26px; } .seven .card p { white-space: normal; font-size: 15px; line-height: 20px; } body { font-size: 18px; } .sheet h2 { font-size: 25px; } .bub { font-size: 17px; line-height: 24px; } }
 @media (prefers-reduced-motion: reduce) { .loud * { animation: none !important; } .up, .popin, .nope, .gn .eye, .talking .mus { animation-duration: .01s; animation-iteration-count: 1; } .seven .orb { transition: none; } .seven .away, .seven .away .pt { transform: none; } .seven .pt { transition: opacity .4s; } }
@@ -208,7 +210,7 @@ sup { font-size: .64em; line-height: 0; vertical-align: .62em; }
 <noscript>Для этой открытки нужен JavaScript.</noscript>
 <script>
 'use strict';
-const PACKS = {"fx":"be46488f","m-apr":"53151cf6","m-dec":"6491a0de","m-feb":"b555aba1","m-jan":"3b282a53","m-jun":"e85434c2","m-mar":"5d7a487a","m-may":"bf5e7c1d","m-waltz":"9051a589","v-all":"38bb6978","v-fin":"b03f4074","v-intro":"a7df8b14","v-market":"30d906e6","v-petrov":"00f37a13","v-way":"3938a32a"};
+const PACKS = {"fx":"be46488f","m-apr":"53151cf6","m-dec":"6491a0de","m-feb":"b555aba1","m-jan":"3b282a53","m-jun":"e85434c2","m-mar":"5d7a487a","m-may":"bf5e7c1d","m-waltz":"9051a589","v-all":"38bb6978","v-fin":"eca73130","v-intro":"d5bf4892","v-market":"30d906e6","v-petrov":"00f37a13","v-way":"3938a32a"};
 /*
  * НАСТРОЙКИ ОТКРЫТКИ: всё, что может захотеться поменять, лежит здесь.
  * После правки выполнить: python3 build.py
@@ -223,13 +225,15 @@ const CONFIG = {
     hello: 'Мама, привет!',
     letter: [
         'Это новогодняя открытка. Внутри твоя дача, пока под снегом.',
-        'Реши две маленькие задачи, и там наступит лето. А на табличках в саду появится код. Пришли его мне: по нему выдают подарок.',
+        'Реши две маленькие задачи, и там наступит лето. А на табличках в саду появится код. По нему выдают подарок.',
     ],
-    sign: 'Алексей',
+    // От кого. Так подписано письмо, а на открытке каждое имя написано своим почерком
+    sign: 'Алексей, Вероника и Лилия',
 
     // Код: пять слов на пяти табличках в саду. codeText — та же фраза целиком
     code: ['КАБАЧКИ', 'ДЕЛЯТСЯ', 'НА ВСЕХ,', 'КРОМЕ', 'НУЛЯ'],
     codeText: 'Кабачки делятся на всех, кроме нуля',
+    codeNote: 'Отправьте его Алексею: по нему выдают подарок.',
 
     // Цветик-семицветик: семь лепестков, на каждом пожелание
     wishes: [
@@ -242,9 +246,15 @@ const CONFIG = {
         'И главное: маму любят. Это аксиома.',
     ],
 
-    // Поздравление на последней странице
-    finalTitle: 'С Новым годом, мама!',
-    finalText: '2027 — простое число, проверено. Пусть и год будет простым, а лето длинным.',
+    // Открытка в самом конце: поздравление от всей семьи и подписи (sign), ни гнома, ни Петрова, ни задач.
+    // Её не читают вслух, играет вальс, поэтому текст можно менять свободно
+    finalTitle: 'С Новым годом!',
+    finalText: [
+        'Дорогая наша мама\u00a0и бабушка!',
+        'Здоровья тебе и побольше радости. Пусть дома будет тепло, а на даче всё цветёт.',
+        'Спасибо тебе за всё.',
+        'Очень тебя любим!',
+    ],
 };
 
 /* Мелкие помощники: математика, DOM, переносы, сохранение. */
@@ -606,7 +616,9 @@ const Voice = (() => {
 
     /* Проиграть одну запись до конца */
     const play = (k, b, my) => new Promise((end) => {
-        const ac = Snd.ctx, s = ac.createBufferSource(), g = ac.createGain();
+        const ac = Snd.ctx;
+        if (!ac) { end(); return; } // пока длилась пауза между репликами, звук прервал звонок
+        const s = ac.createBufferSource(), g = ac.createGain();
         if (!meter || meter.context !== ac) { meter = ac.createAnalyser(); meter.fftSize = 1024; wave = new Uint8Array(1024); meter.connect(Snd.vox); }
         s.buffer = b; s.connect(g); g.connect(meter);
         // звонок или блокировка экрана могут остановить звук без события: не ждём вечно
@@ -1587,7 +1599,6 @@ const UI = {
         const b = el('button', 'ear', this.icons.ear); b.setAttribute('aria-label', 'Прочитать вслух');
         return this.tap(b, () => { const k = keys(); if (k.includes(Voice.key)) { Voice.stop(); return; } if (!Snd.on) $('#snd').click(); Voice.say(k); }, '');
     },
-    toast(t) { Voice.say(t); $$('.toast', this.root).forEach((e) => e.remove()); const e = this.show('toast', t); setTimeout(() => e.remove(), 4600); },
 
     /* Разговор с гномом: реплики по одной, кнопка под ними. high — поднять картину, чтобы гном не загораживал таблички */
     talk(lines, last, n, high) {
@@ -1633,10 +1644,20 @@ const UI = {
             /* Решено: реплика и кнопка «Дальше». focus — что оставить на виду */
             win(t, focus) { cheat.hidden = true; say(t); return new Promise((f) => { const p = UI.pen('Дальше', () => f()); p.classList.add('popin'); bar.append(p); fit(); setTimeout(() => api.see(focus), 80); }); },
         };
-        this.tap(cheat, () => { say(GNOME.cheat[Math.min(used, GNOME.cheat.length - 1)], task.hints[Math.min(used, task.hints.length - 1)]); used++; });
+        const hint = () => { say(GNOME.cheat[Math.min(used, GNOME.cheat.length - 1)], task.hints[Math.min(used, task.hints.length - 1)]); used++; bring(); };
+        this.tap(cheat, hint);
+        // «подсказки у меня»: касание самого гнома тоже подсказывает, а когда всё решено, он повторяет последнее слово
+        this.tap($('.row', bar), () => { if (cheat.hidden) UI.speak(gn, said, 0); else hint(); }, 'clink');
+        /* На невысоком экране примеры и ценники прячутся под полоской гнома, и неясно, что ниже есть ещё.
+           Поэтому лист сам подвигается к задаче: когда условие дочитали, а человек его не трогал, и после первого касания */
+        const bring = () => setTimeout(() => { if (w.isConnected && !cheat.hidden) api.see(box); }, 80);
+        let hands = false; const own = () => { if (!hands) bring(); };
+        ['touchstart', 'mousedown', 'wheel'].forEach((t) => w.addEventListener(t, () => { hands = true; }, { once: true, passive: true }));
+        box.addEventListener('click', bring, { once: true });
         // сначала диктор читает задачу, потом слово берёт гном
-        show(task.start); said = [task.start]; Voice.say([task.lead, task.start], 700);
-        $('h2', w).append(this.ear(() => [task.lead])); this.tap($('.ava', bar), () => { if (Voice.busy) Voice.stop(); else UI.speak(gn, said, 0); }, 'clink');
+        show(task.start); said = [task.start]; Voice.say([task.lead, task.start], 700, (k) => { if (k === task.start) own(); });
+        setTimeout(() => { if (!Voice.busy) own(); }, 9000); // звука нет: время прочитать самому
+        $('h2', w).append(this.ear(() => [task.lead]));
         setTimeout(() => { if (w.isConnected) Scene.rest(true); }, 900);
         return api;
     },
@@ -1745,6 +1766,7 @@ const MARKET = {
     month: 2,
     lead: 'Седьмое марта. Цены выросли, ценники перепутались. Сколько стоит букет из трёх цветков?',
     start: 'Если что, кнопка «Списать» наверху.',
+    pick: 'Нажмите на нужный ценник:',
     price: { tulip: 90, mimosa: 140, rose: 210 },
     rows: [['tulip', 'mimosa'], ['mimosa', 'rose'], ['rose', 'tulip']],
     ask: ['tulip', 'mimosa', 'rose'],
@@ -1768,7 +1790,7 @@ const Tasks = [
     /* § 1. Найти ошибки красной ручкой и поставить отметку */
     (sh) => new Promise((done) => {
         const root = (s) => s.replace(/√\(([^)]*)\)/g, '<svg class="rt" viewBox="0 0 16 28" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"><path d="M0 17l3.500-2L8 27l7.500-26"/></svg><span class="sq">$1</span>');
-        sh.box.innerHTML = `<div class="work"><div class="cap">Контрольная работа<br>Петров, 7 Б класс</div>${NOTEBOOK.items.map((t, i) => `<button class="ex" data-i="${i}"><span class="num">${i + 1})</span><span class="tx">${root(rich(t.ex))}</span>${t.ok ? '' : `<span class="red">${rich(t.fix)}</span>`}</button>`).join('')}</div>`;
+        sh.box.innerHTML = `<div class="work"><div class="cap"><span>Контрольная работа</span>Петров, 7 Б класс</div>${NOTEBOOK.items.map((t, i) => `<button class="ex" data-i="${i}"><span class="num">${i + 1})</span><span class="tx">${root(rich(t.ex))}</span>${t.ok ? '' : `<span class="red">${rich(t.fix)}</span>`}</button>`).join('')}</div>`;
         let left = NOTEBOOK.items.filter((t) => !t.ok).length;
         $$('.ex', sh.box).forEach((b) => UI.tap(b, () => {
             const t = NOTEBOOK.items[+b.dataset.i];
@@ -1794,7 +1816,9 @@ const Tasks = [
         MARKET.rows.forEach((r) => sh.box.append(row(r, `${sum(r)} руб.`)));
         const ask = row(MARKET.ask, '', 'ask'), box = el('div', 'box', '?'); ask.append(box); sh.box.append(ask);
         const tags = el('div', 'tags', shuffle(MARKET.tags).map((n) => `<button class="tag" data-n="${n}"><svg viewBox="0 0 150 72" preserveAspectRatio="none" aria-hidden="true"><path d="M27 3h116q4 0 4 4v58q0 4-4 4H27L4 42q-3-6 0-12z"/></svg><i></i><span>${n} руб.</span></button>`).join(''));
-        sh.box.append(tags);
+        sh.box.append(el('p', 'pick', MARKET.pick), tags);
+        // «?» похож на поле для ввода: касание показывает, что отвечать нужно ценником
+        UI.tap(box, () => { if (box.classList.contains('yes')) return; sh.see(sh.box); tags.classList.remove('call'); void tags.offsetWidth; tags.classList.add('call'); });
         $$('.tag', tags).forEach((b) => UI.tap(b, () => {
             const n = +b.dataset.n;
             if (n !== sum(MARKET.ask)) { slip(); shake(b); b.disabled = true; b.classList.add('bad'); sh.say(MARKET.wrong[n]); return; }
@@ -1805,13 +1829,13 @@ const Tasks = [
     }),
 ];
 
-/* Поздравление: цветик-семицветик, код с пяти табличек и последняя страница открытки. */
+/* Финал: цветик-семицветик, код с пяти табличек и открытка от всей семьи. */
 const Finale = {
     /* Семь лепестков, на каждом пожелание. Срывать можно любой, пожелания идут по порядку */
     flower() {
         return new Promise((done) => {
             const W = CONFIG.wishes, N = W.length, C = [['#ffb3a8', '#f0394c', '#b81230'], ['#ffd894', '#fb9322', '#d06206'], ['#fffbc0', '#ffd52e', '#e2a006'], ['#d3f5a4', '#5fbf45', '#2c8532'], ['#cdf3ff', '#4cbcf0', '#1a82c4'], ['#b9c8ff', '#4f6be0', '#2b3fa8'], ['#ecd0ff', '#a45ce0', '#6e2ca8']];
-            const e = UI.show('seven fadein', '<div class="card"><h2>Цветик-семицветик</h2><p>Семь лепестков, семь пожеланий</p></div><div class="flower"></div><div class="card say" aria-live="polite"><span>Срывайте любой</span></div>'), say = $('.say', e);
+            const e = UI.show('seven fadein', '<div class="card"><h2>Цветик-семицветик</h2><p>Семь лепестков, семь пожеланий</p></div><div class="flower"></div><div class="card say" aria-live="polite"><span>Нажмите на любой лепесток</span></div>'), say = $('.say', e);
             $('.flower', e).innerHTML = `<svg viewBox="-150 -150 300 300" role="img" aria-label="Цветик-семицветик"><defs>${C.map((c, i) => `<radialGradient id="p${i}" gradientUnits="userSpaceOnUse" cx="0" cy="-20" r="126"><stop offset="0" stop-color="${c[2]}"/><stop offset=".42" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[0]}"/></radialGradient>`).join('')}<radialGradient id="dc" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#ffe45a"/><stop offset=".6" stop-color="#f7b11c"/><stop offset="1" stop-color="#c97806"/></radialGradient><linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7cc455"/><stop offset="1" stop-color="#2f7a3a"/></linearGradient></defs>
                 <path d="M-6 20C-10 130-2 230 4 420h12C10 230 2 130 7 20z" fill="url(#st)"/><path d="M4 250C-50 250-104 214-118 164-62 160-10 196 4 250z" fill="#4d9a45"/><path d="M6 226C50 222 96 190 110 146 62 146 16 176 6 226z" fill="#6cb552"/><path d="M4 250C-30 214-70 186-118 164M6 226C32 192 66 166 110 146" fill="none" stroke="#2f7a3a" stroke-width="2" opacity=".5"/>
                 <circle r="147" fill="#fff" opacity="0"/>${Array.from({ length: N }, (_, i) => `<g transform="rotate(${((i * 360) / N).toFixed(2)})"><g class="orb"><g class="pt" data-i="${i}"><path d="M0-14C-22-34-56-74-49-112-44-140-15-148 0-133 15-148 44-140 49-112 56-74 22-34 0-14z" fill="url(#p${i % 7})" stroke="${C[i % 7][2]}" stroke-opacity=".55" stroke-width="1.500"/><path d="M0-46V-116M-9-52Q-27-82-26-112M9-52Q27-82 26-112" fill="none" stroke="${C[i % 7][2]}" stroke-opacity=".28" stroke-width="2" stroke-linecap="round"/><path d="M-37-104Q-37-124-21-131" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="5" stroke-linecap="round"/></g></g></g>`).join('')}
@@ -1826,7 +1850,12 @@ const Finale = {
                 say.innerHTML = `<span class="popin">${rich(esc(W[k]))}</span>`; Voice.say(W[k], 350); k++;
                 if (k < N) Voice.warm(W[k]); else { Voice.warm('Любят!'); wait(1700).then(() => Promise.race([Voice.done(), wait(7000)])).then(end); }
             };
-            svg.addEventListener('click', (ev) => { if (ev.timeStamp - last < 220) return; last = ev.timeStamp; const t = ev.target.closest('.pt'); pluck(t ? +t.dataset.i : pts.findIndex((q) => !q.dataset.off)); });
+            const hit = (ev, at) => { if (ev.timeStamp - last < 220) return; last = ev.timeStamp; const t = at.closest('.pt'); pluck(t ? +t.dataset.i : pts.findIndex((q) => !q.dataset.off)); };
+            // «Срывайте!» — кто-то нажмёт, а кто-то и правда потянет лепесток. Работает и то и другое
+            let from = null;
+            svg.addEventListener('pointerdown', (ev) => { from = ev.target; });
+            svg.addEventListener('pointerup', (ev) => { if (from) hit(ev, from); from = null; });
+            svg.addEventListener('click', (ev) => hit(ev, ev.target));
             // «возвращайся, сделав круг»: все лепестки снова на месте
             const end = () => {
                 Snd.play('win'); Voice.say('Любят!', 300); $('.flower', e).style.pointerEvents = 'none';
@@ -1836,60 +1865,79 @@ const Finale = {
         });
     },
 
-    /* Сад расцветает словом МАМА, таблички складываются в код */
-    async code() {
-        Scene.lift(92, 1.42); Scene.signs(false); Snd.quiet(false); Snd.music('waltz'); Voice.warm('@code'); await wait(700);
-        Scene.mama(true); for (let i = 0; i < 16; i++) setTimeout(() => Snd.play('pop'), 250 + i * 150);
-        await wait(4300);
+    /* Сад расцветает словом МАМА, таблички складываются в код. Отсюда же его и отправляют.
+       again — вернулись с открытки: сад уже расцвёл, ждать нечего */
+    async code(again) {
+        Scene.lift(92, 1.42); Scene.signs(false); Snd.quiet(false); Snd.music('waltz'); Voice.warm('@code'); Scene.mama(!!again);
+        if (!again) {
+            await wait(700);
+            Scene.mama(true); for (let i = 0; i < 16; i++) setTimeout(() => Snd.play('pop'), 250 + i * 150);
+            await wait(4300);
+        }
         return new Promise((done) => {
             // слова появляются вместе с голосом: метки времени лежат рядом с записью
             const c = Snd.ctx && Voice.clip('@code'), n = CONFIG.code.length, at = c && c.t && c.t.length === n ? c.t.map((t) => t + 0.15) : CONFIG.code.map((_, i) => 0.3 + i * 0.35);
-            const e = UI.show('final top', `<div class="code fadein"><small>Код собран</small>${CONFIG.code.map((w, i) => `<b class="popin" style="animation-delay:${at[i].toFixed(2)}s">${esc(w)}</b>`).join(' ')}</div>`);
-            if (c) Voice.say('@code', 150);
+            const e = UI.show('final top', `<div class="code fadein"><small>Код собран</small>${CONFIG.code.map((w, i) => `<b class="popin" style="animation-delay:${at[i].toFixed(2)}s">${esc(w)}</b>`).join(' ')}<p aria-live="polite">${rich(esc(CONFIG.codeNote))}</p></div>`), f = UI.show('final', '');
+            const next = () => { Voice.stop(); e.remove(); f.remove(); done(); };
+            const send = async () => {
+                Voice.stop(); const sent = this.send(); // меню «Поделиться» открывается только прямо из касания
+                $('.pen', f).disabled = true; setTimeout(both, 700); // дальше можно пройти, даже если меню закрыли; пауза — от двойного касания
+                const [text, key] = await sent; if (!text) return;
+                $('p', e).innerHTML = rich(text); Voice.say(key || text);
+            };
+            const both = () => { if (!f.isConnected) return; f.innerHTML = ''; f.append(UI.pen('Отправить код', send, true), UI.pen('К открытке', next)); Scene.lift(164, 1.42); };
+            if (c) Voice.say(['@code', '@send'], 150);
             at.forEach((t) => setTimeout(() => Snd.play('knock'), t * 1000 + 30));
-            setTimeout(() => { Snd.play('win'); const f = UI.show('final up', ''); f.append(UI.pen('Дальше', () => { Voice.stop(); e.remove(); f.remove(); done(); })); }, at[n - 1] * 1000 + (c ? 900 : 750));
+            setTimeout(() => { if (!f.isConnected) return; Snd.play('win'); if (again) both(); else f.append(UI.pen('Отправить код', send)); f.classList.add('up'); }, at[n - 1] * 1000 + (c ? 900 : 750));
         });
     },
+    /* Отправить код. Возвращает [что написать на экране, что сказать]; пусто — меню закрыли, ничего не выбрав */
+    async send() {
+        const text = `Лето наступило! Мой код: «${CONFIG.codeText}»`;
+        if (navigator.share) { try { await navigator.share({ text }); Snd.play('win'); return ['Готово! А теперь открытка.', '@sent']; } catch (x) { if (x && x.name === 'AbortError') return []; } }
+        return [await copyText(text) ? 'Код скопирован. Вставьте его в сообщение и отправьте.' : 'Скопировать не вышло. Сфотографируйте открытку и пришлите фото.'];
+    },
 
-    /* Рамка открытки: букеты по углам и двойная линия */
+    /* Украшение открытки: в каждом углу еловые ветки, цветы и ёлочный шар */
     frame(paper) {
         const w = paper.offsetWidth, h = paper.offsetHeight, d = 2, c = Paint.canvas(w * d, h * d), g = c.getContext('2d'), r = rng(12); g.scale(d, d);
-        g.strokeStyle = '#cf1f30'; g.lineWidth = 2.4; g.strokeRect(13, 13, w - 26, h - 26); g.strokeStyle = '#d9a93a'; g.lineWidth = 1.2; g.strokeRect(18.5, 18.5, w - 37, h - 37);
         const spot = (x, y, kind, s, col) => { g.save(); g.translate(x, y); g.rotate(r(0, 6)); g.scale(s, s); Flora.head[kind](g, r, col); g.restore(); };
-        for (const [X, Y, sx, sy, k] of [[15, 15, 1, 1, 1], [w - 15, 15, -1, 1, 1], [15, h - 15, 1, -1, 0.86], [w - 15, h - 15, -1, -1, 0.86]]) {
-            const P = (a, b) => [X + sx * a * k, Y + sy * b * k];
-            g.fillStyle = '#fffdf4'; g.beginPath(); g.arc(...P(12, 12), 30 * k, 0, TAU); g.fill();
-            for (let i = 0; i < 17; i++) { const t = i / 16, a = P(lerp(66, 6, t), lerp(3, 64, t) * (0.2 + 0.8 * t)), an = Math.atan2(sy * lerp(-0.3, 1, t), sx * lerp(1, -0.2, t)); Flora.leaf(g, a[0], a[1], r(12, 18) * k, r(3, 4.6) * k, an + r(-0.8, 0.8), '#2f7a3a', '#6cb552'); }
-            spot(...P(13, 13), 'peony', 1.2 * k, sx * sy > 0 ? '#f27fb0' : '#f7a9c4'); spot(...P(41, 7), 'daisy', 0.72 * k); spot(...P(7, 42), 'daisy', 0.72 * k); spot(...P(60, 6), 'cornflower', 0.5 * k); spot(...P(6, 62), 'poppy', 0.55 * k); spot(...P(33, 27), 'forget', 0.4 * k); spot(...P(25, 35), 'forget', 0.34 * k);
+        const fir = (x, y, a, len) => {
+            g.save(); g.translate(x, y); g.rotate(a); g.lineCap = 'round';
+            Paint.line(g, '#7a5a38', 1.8, [0, 0], [len, 0]);
+            for (let i = 0; i < len / 1.7; i++) { const t = (i * 1.7) / len, n = lerp(13, 6, t); for (const s of [-1, 1]) Paint.line(g, ['#1f5c3a', '#2f7a4a', '#4d9a5a'][(i + (s > 0 ? 1 : 0)) % 3], 1.3, [t * len, 0], [t * len + n * 0.8, s * n * r(0.55, 0.8)]); }
+            g.restore();
+        };
+        const ball = (x, y, q, a, b, e) => {
+            Paint.oval(g, 'rgba(40,20,20,.16)', x + 1.5, y + 2.5, q, q);
+            g.fillStyle = '#d9a93a'; g.fillRect(x - q * 0.24, y - q * 1.24, q * 0.48, q * 0.36);
+            Paint.oval(g, Paint.rad(g, x - q * 0.35, y - q * 0.4, q * 1.6, a, [0.45, b], e), x, y, q); Paint.oval(g, 'rgba(255,255,255,.75)', x - q * 0.38, y - q * 0.42, q * 0.2, q * 0.28, 0.6);
+        };
+        for (const [X, Y, sx, sy, k] of [[13, 13, 1, 1, 1], [w - 13, 13, -1, 1, 1], [13, h - 13, 1, -1, 0.9], [w - 13, h - 13, -1, -1, 0.9]]) {
+            const P = (a, b) => [X + sx * a * k, Y + sy * b * k], A = (a, b) => Math.atan2(sy * b, sx * a);
+            for (const [x, y, a, b, len] of [[8, 4, 1, 0.02, 96], [4, 8, 0.02, 1, 80], [12, 8, 1, 0.3, 70], [8, 12, 0.3, 1, 60], [12, 12, 1, 1, 42]]) fir(...P(x, y), A(a, b), len * k);
+            for (let i = 0; i < 9; i++) { const t = i / 8, a = P(lerp(50, 6, t), lerp(4, 50, t)); Flora.leaf(g, a[0], a[1], r(11, 16) * k, r(3, 4.4) * k, A(lerp(1, 0.1, t), lerp(0.1, 1, t)) + r(-0.7, 0.7), '#2f7a3a', '#6cb552'); }
+            spot(...P(14, 14), 'peony', 1.25 * k, sx * sy > 0 ? '#f27fb0' : '#f7a9c4'); spot(...P(43, 9), 'daisy', 0.72 * k); spot(...P(9, 43), 'daisy', 0.72 * k); spot(...P(66, 7), 'cornflower', 0.48 * k); spot(...P(7, 66), 'poppy', 0.55 * k); spot(...P(26, 37), 'forget', 0.36 * k);
+            ball(...P(40, 33), 11 * k, ...(sx * sy > 0 ? ['#ff9a8f', '#d42c3d', '#8f1425'] : ['#ffeaa0', '#f0b429', '#a86c06']));
         }
         paper.prepend(c);
     },
 
-    /* Последняя страница: поздравление, подписи, код и кнопка «Отправить код» */
+    /* Последняя страница: просто открытка от семьи. Ни гнома, ни Петрова, ни задач, вслух её никто не читает */
     card(fresh) {
         UI.clear(); Scene.lift(92, 1.42); Scene.mama(true); Scene.signs(false); Snd.quiet(false); Snd.music('waltz');
         Store.d.won = true; Store.save();
-        const w = UI.show('wrap', `<div class="post up"><div class="paper"><h2>${rich(esc(CONFIG.finalTitle)).replace(', ', ',<br>')}</h2><p class="tx">${rich(esc(CONFIG.finalText))}</p><p class="sg">${esc(CONFIG.sign)}</p>
-            <div class="sgn"><span><i>Пи</i>садовый гном</span><span><i>Петров</i>7 «Б» класс</span></div>
-            <div class="kod"><small>Код от подарка</small><b>${rich(esc(CONFIG.codeText))}</b></div></div>
-            <div class="send"></div><div class="more"><button class="link walk">Погулять по саду</button><button class="link again">Посмотреть сначала</button><a class="link from" href="audio/authors.txt" target="_blank" rel="noopener">Чья музыка и голоса</a></div></div>`);
+        const w = UI.show('wrap', `<div class="post up"><div class="paper"><h2>${rich(esc(CONFIG.finalTitle)).replace(', ', ',<br>')}</h2>${CONFIG.finalText.map((t) => `<p class="tx">${rich(esc(t))}</p>`).join('')}<p class="sg" aria-label="${esc(CONFIG.sign)}">${CONFIG.sign.split(/, | и /).map((n) => `<span>${esc(n)}</span>`).join(' ')}</p></div>
+            <div class="more"><button class="link walk">Погулять по саду</button><button class="link kod">Код от подарка</button><button class="link again">Посмотреть сначала</button><a class="link from" href="audio/authors.txt" target="_blank" rel="noopener">Чья музыка и голоса</a></div></div>`);
         this.frame($('.paper', w));
-        const send = UI.pen('Отправить код', async () => {
-            Voice.stop();
-            const text = `Лето наступило! Мой код: «${CONFIG.codeText}»`;
-            if (navigator.share) { try { await navigator.share({ text }); Snd.play('win'); UI.toast('Готово! Теперь можно пить чай.'); return; } catch (x) { if (x && x.name === 'AbortError') return; } }
-            UI.toast(await copyText(text) ? 'Код скопирован. Вставьте его в сообщение и отправьте.' : 'Скопировать не вышло. Сфотографируйте открытку и пришлите фото.');
-        });
-        $('.send', w).append(send);
-        UI.tap($('.walk', w), () => { Voice.stop(); w.hidden = true; $$('.toast').forEach((t) => t.remove()); const b = UI.show('final fadein', ''); b.append(UI.pen('К открытке', () => { b.remove(); w.hidden = false; }, true)); });
+        UI.tap($('.walk', w), () => { w.hidden = true; const b = UI.show('final fadein', ''); b.append(UI.pen('К открытке', () => { b.remove(); w.hidden = false; }, true)); });
+        UI.tap($('.kod', w), () => { w.remove(); this.code(true).then(() => this.card()); });
         UI.tap($('.again', w), () => { Store.reset(); Scene.jump(0); Main.start(); });
         if (fresh) Snd.play('win');
-        // открытку читают вслух
-        Voice.say([CONFIG.finalTitle, CONFIG.finalText, '@petrov', '@send'], fresh ? 1400 : 700, (k) => { if (fresh && k === '@petrov') Snd.play('clap'); });
     },
 };
 
-/* Ход открытки: просьба прибавить звук → обложка → письмо → гном → пять месяцев, в двух из них по задаче → цветик-семицветик → код → поздравление. */
+/* Ход открытки: просьба прибавить звук → обложка → письмо → гном → пять месяцев, в двух из них по задаче → цветик-семицветик → код → открытка от всей семьи. */
 const Main = {
     songs: ['jan', 'feb', 'mar', 'apr', 'may', 'jun'],
     /* Музыка, голоса природы и цвет полоски браузера: у каждого месяца свои */
@@ -1905,15 +1953,15 @@ const Main = {
     },
 
     start() {
-        const d = Store.d, all = d.done === 5 && d.wishes;
+        const d = Store.d, all = d.done === 5 && d.wishes, first = !d.done;
         UI.clear(); Scene.lift(0); this.air(d.done, all ? 'waltz' : d.done ? undefined : 'dec');
         if (all) { Scene.mama(true); Scene.signs(false); Scene.lift(100, 1.42); }
         this.ahead(d.done > 2 ? 2 : d.done ? 1 : 0);
         const w = Math.min($('#app').clientWidth - 28, 400);
-        const e = UI.show(d.done ? 'title' : 'title new', `<h1></h1>${d.done ? '' : '<p class="ny">С Новым годом!</p>'}<p>${all ? '' : d.done === 5 ? 'Лето наступило!' : d.done ? `На даче ${MONTHS[d.done].toLowerCase()}` : '<span>До лета пять месяцев.</span> <span>Или две задачи.</span>'}</p><div class="low"></div>`);
+        const e = UI.show(d.done ? 'title' : 'title new', `<h1></h1><p${first ? ' class="ny">С Новым годом!' : `>${all ? '' : d.done === 5 ? 'Лето наступило!' : `На даче ${MONTHS[d.done].toLowerCase()}`}`}</p><div class="low">${first ? '<p><span>До лета пять месяцев.</span> <span>Или две задачи.</span></p>' : ''}</div>`);
         $('h1', e).append(UI.logo(w, d.done >= 3));
         const low = $('.low', e);
-        low.append(UI.pen(d.met && !all ? 'Продолжить' : 'Открыть', () => { e.remove(); if (all) Finale.card(); else this.run(); }));
+        low.append(UI.pen(d.met && !all ? 'Продолжить' : 'Открыть', () => { e.remove(); if (all && d.won) Finale.card(); else this.run(); })); // закрыли на экране с кодом — вернёмся к нему
         // прогресс стирается только со второго касания
         if (d.met && !all) { let sure = false; const b = UI.tap(el('button', 'link', 'Начать сначала'), () => { if (!sure) { sure = true; b.textContent = 'Стереть всё и начать?'; return; } Store.reset(); Scene.jump(0); this.start(); }); low.append(b); }
         if (d.won && !all) low.append(UI.tap(el('button', 'link', 'Открыть поздравление'), () => { Scene.jump(5); this.air(5, 'waltz'); Finale.card(); }));
