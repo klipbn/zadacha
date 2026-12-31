@@ -57,7 +57,7 @@ sup { font-size: .64em; line-height: 0; vertical-align: .62em; }
 .call .ex:not(.bad), .call .tag:not([disabled]), .marks.call button { animation: hop .5s ease-in-out; } @keyframes hop { 40% { transform: translateY(-6px) scale(1.03); } }
 .call .ex:nth-child(3), .call .tag:nth-child(2), .marks.call button:nth-child(2) { animation-delay: .13s; } .call .ex:nth-child(4), .call .tag:nth-child(3), .marks.call button:nth-child(3) { animation-delay: .26s; }
 .call .ex:nth-child(5), .call .tag:nth-child(4), .marks.call button:nth-child(4) { animation-delay: .39s; } .call .ex:nth-child(6) { animation-delay: .52s; } .call .ex:nth-child(7) { animation-delay: .65s; }
-.ex.glow { animation: glow 1.5s ease-in-out infinite; } @keyframes glow { 50% { background: #ffeb9c; } } .tag.glow { animation: glowtag 1.5s ease-in-out infinite; } @keyframes glowtag { 50% { filter: drop-shadow(0 0 7px #ff9d00); } }
+.ex.glow { animation: glow 1.5s ease-in-out infinite; } @keyframes glow { 50% { background: #ffeb9c; } } .tag.glow { animation: glowtag 1.5s ease-in-out infinite; } @keyframes glowtag { 50% { filter: drop-shadow(0 0 9px #ff8a00); } } .tag.glow path { animation: glowfill 1.5s ease-in-out infinite; } @keyframes glowfill { 50% { fill: #ffb933; } }
 
 /* ---------- кнопка-карандаш, как учительский красно-синий ---------- */
 .pen { --a: #f0606c; --b: #d42c3d; --c: #a01a2c; position: relative; display: flex; align-items: stretch; width: 100%; height: 60px; filter: drop-shadow(0 4px 3px rgba(10, 20, 60, .28)); transition: transform .12s; }
@@ -189,7 +189,6 @@ sup { font-size: .64em; line-height: 0; vertical-align: .62em; }
 .final.top { top: calc(var(--st) + 62px); bottom: auto; padding-bottom: 0; }
 .code { padding: 14px 16px 18px; border-radius: 6px; background: rgba(253, 254, 255, .96); box-shadow: 0 6px 24px rgba(10, 20, 60, .35); }
 .code small { display: block; font-size: 18px; color: #5b6ba6; } .code b { display: inline-block; margin: 3px 2px; font: 900 min(25px, 6.200vw)/32px var(--hd); color: var(--ink); }
-.final .pen { margin-top: 12px; }
 .post { margin: calc(var(--st) + 60px) 10px 0; padding-bottom: calc(var(--sb) + 26px); text-align: center; }
 .post .paper { position: relative; padding: 92px 30px 88px; border-radius: 6px; background: #fffdf4; box-shadow: 0 10px 34px rgba(10, 20, 60, .4); }
 .post canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -1928,7 +1927,7 @@ const Finale = {
             go.style.visibility = 'hidden'; e.append(go); // место под кнопку занято сразу, чтобы цветок потом не прыгал
             Voice.say('@seven', 600); W.slice(0, 2).forEach(Voice.warm);
             // не сорвала сама — после голоса лепесток уносит ветер. Кто срывает сам, того ветер ждёт дольше. Без звука открытка ждёт касания
-            const breeze = async (ms) => { const my = ++turn; if (!(await Voice.done())) return; await wait(ms); if (my === turn && k < N && e.isConnected && !document.hidden) { blown = performance.now(); pluck(-1, 2800); } };
+            const breeze = async (ms) => { const my = ++turn; if (!(await Voice.done())) return; await wait(ms); while (document.hidden) await wait(700); if (my === turn && k < N && e.isConnected) { blown = performance.now(); pluck(-1, 2800); } };
             const pluck = (i, calm) => {
                 let p = pts[i]; if (!p || p.dataset.off) p = pts.find((q) => !q.dataset.off); if (!p) return;
                 const orb = p.parentNode; p.dataset.off = 1; svg.insertBefore(orb.parentNode, $('.mid', svg)); void orb.getBoundingClientRect(); orb.classList.add('away'); // летит поверх остальных
