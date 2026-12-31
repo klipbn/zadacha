@@ -455,6 +455,28 @@ const Pack = (() => {
     return { load, later, decode, has: (n) => !!all[n], get busy() { return left > 0 || way.size > 0; } };
 })();
 
+/* Крупный шрифт в настройках телефона сужает страницу (в браузере) или раздувает буквы (в окне внутри приложения):
+   кнопки и условия начинают обрезаться. Тогда просим разложить страницу на обычные 360 точек и уменьшить целиком.
+   Телефон не послушался — возвращаем как было */
+const Fit = {
+    was: '',
+    /* Сколько точек по ширине на самом деле достаётся нашим буквам */
+    room() {
+        const e = document.createElement('i'); e.style.cssText = 'position:absolute;visibility:hidden;font-size:100px'; document.body.append(e);
+        const k = parseFloat(getComputedStyle(e).fontSize) / 100 || 1; e.remove();
+        return document.documentElement.clientWidth / k;
+    },
+    async on() {
+        const m = $('meta[name=viewport]'), ok = async (f) => { for (let i = 0; i < 12; i++) { await wait(50); if (f(this.room())) return true; } return false; };
+        this.was = this.was || m.content;
+        if (m.content !== this.was) { m.content = this.was; await wait(400); }
+        const r = this.room(); if (r >= 340) return false;
+        m.content = `width=${Math.round(screen.width * 360 / r)}, viewport-fit=cover`;
+        if (await ok((w) => Math.abs(w - 360) < 14)) return true;
+        m.content = this.was; return false;
+    },
+};
+
 /* Музыка Петра Чайковского. Ноты из библиотеки Mutopia, общественное достояние.
    Каждая нота записана тремя знаками: сколько шестнадцатых прошло, высота, длина. */
 const MUSIC = {
@@ -2518,7 +2540,9 @@ const Awake = {
 
 async function boot() {
     Store.load();
+    const fit = Fit.on();
     try { await Promise.race([Promise.all(['900 40px "Vollkorn X"', '500 19px "Literata X"', '400 26px "Pangolin X"', '400 30px "Marck X"', '600 27px "Caveat X"'].map((f) => document.fonts.load(f, 'Мама abc 123'))), wait(3500)]); } catch (e) { /* системный шрифт тоже подойдёт */ }
+    await fit;
     Scene.init($('#scene'), Store.d.done); Party.init($('#party'));
     UI.init();
     Main.start();
@@ -2527,6 +2551,7 @@ async function boot() {
 addEventListener('pointerdown', () => { Snd.unlock(); if (Awake.at) Awake.on(); }, true);
 addEventListener('touchend', () => Snd.unlock(), true);
 document.addEventListener('visibilitychange', () => { Snd.hush(document.hidden); if (document.hidden) Store.save(); else if (Awake.at) Awake.on(); });
+addEventListener('orientationchange', () => setTimeout(() => Fit.on(), 300)); // набок места хватает и так
 setInterval(() => Awake.check(), 10000);
 boot();
 
