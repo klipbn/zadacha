@@ -51,6 +51,14 @@ sup { font-size: .64em; line-height: 0; vertical-align: .62em; }
 .popin { animation: popin .4s cubic-bezier(.2, 1.5, .4, 1) both; } @keyframes popin { from { transform: scale(.4); opacity: 0; } }
 .nope { animation: nope .36s linear; } @keyframes nope { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
 
+/* ---------- голос ведёт: стрелка для нетерпеливых и подсказки, что нажимать ---------- */
+.skip { width: 48px; height: 46px; border-radius: 14px; background: rgba(16, 26, 78, .42); animation-delay: 1.2s; } .skip svg { display: block; width: 28px; height: 28px; margin: 0 auto; }
+#ui > .skip { left: auto; right: 8px; bottom: calc(var(--sb) + 14px); z-index: 6; }
+.call .ex:not(.bad), .call .tag:not([disabled]), .marks.call button { animation: hop .5s ease-in-out; } @keyframes hop { 40% { transform: translateY(-6px) scale(1.03); } }
+.call .ex:nth-child(3), .call .tag:nth-child(2), .marks.call button:nth-child(2) { animation-delay: .13s; } .call .ex:nth-child(4), .call .tag:nth-child(3), .marks.call button:nth-child(3) { animation-delay: .26s; }
+.call .ex:nth-child(5), .call .tag:nth-child(4), .marks.call button:nth-child(4) { animation-delay: .39s; } .call .ex:nth-child(6) { animation-delay: .52s; } .call .ex:nth-child(7) { animation-delay: .65s; }
+.ex.glow { animation: glow 1.5s ease-in-out infinite; } @keyframes glow { 50% { background: #ffeb9c; } } .tag.glow { animation: glowtag 1.5s ease-in-out infinite; } @keyframes glowtag { 50% { filter: drop-shadow(0 0 7px #ff9d00); } }
+
 /* ---------- кнопка-карандаш, как учительский красно-синий ---------- */
 .pen { --a: #f0606c; --b: #d42c3d; --c: #a01a2c; position: relative; display: flex; align-items: stretch; width: 100%; height: 60px; filter: drop-shadow(0 4px 3px rgba(10, 20, 60, .28)); transition: transform .12s; }
 .pen.blue { --a: #6d8df0; --b: #3457c8; --c: #223c96; }
@@ -83,7 +91,7 @@ sup { font-size: .64em; line-height: 0; vertical-align: .62em; }
 .title canvas { display: block; margin: 0 auto; max-width: 100%; }
 .title h1 { width: 100%; font-size: 0; }
 .title.new { padding-top: calc(var(--st) + max(30px, 4.500vh)); } .title .ny { margin: -12px 0 0; font: 400 min(44px, 11.300vw)/1.2 var(--pen); } .title p { margin-top: 6px; font-size: 20px; text-shadow: 0 1px 8px #0c1540, 0 0 3px #0c1540; }
-.title .low { margin-top: auto; width: 100%; max-width: 360px; } .title .low p { margin: 0 0 14px; font-size: 21px; line-height: 29px; } .title .low span { display: inline-block; white-space: nowrap; }
+.title .low { margin-top: auto; width: 100%; max-width: 360px; }
 .title .link { margin-top: 8px; color: #fff; text-shadow: 0 1px 6px #0c1540, 0 0 3px #0c1540; }
 
 /* ---------- тетрадный лист ---------- */
@@ -110,6 +118,7 @@ sup { font-size: .64em; line-height: 0; vertical-align: .62em; }
 .talk .bub { position: relative; padding: 16px 18px 17px; border-radius: 18px; font-size: 20px; line-height: 29px; box-shadow: 0 6px 22px rgba(10, 20, 60, .3); }
 .talk .bub::before { content: ""; position: absolute; left: 126px; top: -13px; border: 7px solid transparent; border-bottom: 9px solid #fff; border-left: 9px solid #fff; }
 .talk .pen { margin-top: 12px; }
+.talk { --gn: 168px; } .talk .skip { position: absolute; right: 12px; top: calc(var(--gn) - 58px); } .bar .skip { flex: none; margin: 0 0 0 7px; background: rgba(16, 26, 78, .34); }
 .gn .mus { transform-box: fill-box; transform-origin: 50% 12%; transform: translateY(calc(var(--m, 0) * 5px)) scaleY(calc(1 + var(--m, 0) * .05)); } .talking .mus { animation: mus .22s ease-in-out 7 alternate; } @keyframes mus { to { transform: rotate(-2.6deg) translateY(1.6px); } }
 .gn .eye { transform-box: fill-box; transform-origin: 50% 50%; animation: blink 4.3s infinite; } @keyframes blink { 0%, 95%, 100% { transform: scaleY(1); } 97.500% { transform: scaleY(.1); } }
 
@@ -125,7 +134,7 @@ sup { font-size: .64em; line-height: 0; vertical-align: .62em; }
 .letter p { font: 600 27px/34px var(--let); color: #28399e; margin-bottom: 14px; }
 .letter .hi { font-size: 34px; margin-bottom: 8px; }
 .letter p { transition: color .3s; } .letter p.now { color: #b3122a; }
-.letter .peek { position: absolute; right: 44px; bottom: 0; width: 118px; height: 112px; overflow: hidden; animation-delay: .8s; } .peek .gn { display: block; width: 118px; height: 136px; } .sheet.letter { padding-bottom: 134px; }
+.letter .peek { position: absolute; right: 66px; bottom: 0; width: 118px; height: 112px; overflow: hidden; animation-delay: .8s; } .peek .gn { display: block; width: 118px; height: 136px; } .sheet.letter { padding-bottom: 134px; }
 .letter .sg { text-align: right; }
 .letter .pen { margin-top: 20px; }
 
@@ -145,12 +154,12 @@ sup { font-size: .64em; line-height: 0; vertical-align: .62em; }
 .fr { display: inline-block; vertical-align: middle; text-align: center; font-size: .74em; line-height: 1.02; margin: 0 .1em; } .fr i { display: block; font-style: normal; padding: 0 .16em; } .fr i + i { border-top: 2px solid; padding-top: .04em; }
 .work .kid { margin-top: 10px; padding-right: 60px; font: 400 23px/29px var(--kid); color: var(--blue); }
 .sq { border-top: 2px solid; padding: 1px 2px 0 1px; } .rt { display: inline-block; width: .62em; height: 1.06em; margin-right: -1px; vertical-align: -.2em; }
-.grade { position: absolute; right: 26px; top: 2px; font: 400 66px/64px var(--pen); color: var(--red); transform: rotate(-8deg); }
+.grade { position: absolute; right: 22px; top: -15px; font: 400 66px/64px var(--pen); color: var(--red); transform: rotate(-8deg); }
 .marks { display: flex; justify-content: space-between; margin: 16px 0 0; }
 .marks button { width: 22.500%; height: 64px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 2px #e79aa2, 0 2px 0 #e79aa2; font: 400 46px/58px var(--pen); color: var(--red); }
 
 /* ---------- § 2 букет ---------- */
-.pick { margin-top: 2px; } .tags.call .tag:not([disabled]) { animation: popin .45s cubic-bezier(.2, 1.5, .4, 1); }
+.pick { margin-top: 2px; }
 .eq { display: flex; align-items: center; height: 68px; border-bottom: 1px dashed #c3d0ec; font: 900 27px/30px var(--hd); font-feature-settings: "lnum"; white-space: nowrap; }
 .eq canvas { flex: none; } .eq u { flex: none; width: 24px; text-decoration: none; text-align: center; color: #5b6ba6; } .eq span { margin-left: 8px; }
 .eq.ask { border: 0; height: 78px; margin-top: 2px; }
@@ -179,7 +188,7 @@ sup { font-size: .64em; line-height: 0; vertical-align: .62em; }
 .final { bottom: 0; padding: 0 14px calc(var(--sb) + 18px); text-align: center; }
 .final.top { top: calc(var(--st) + 62px); bottom: auto; padding-bottom: 0; }
 .code { padding: 14px 16px 18px; border-radius: 6px; background: rgba(253, 254, 255, .96); box-shadow: 0 6px 24px rgba(10, 20, 60, .35); }
-.code small { display: block; font-size: 18px; color: #5b6ba6; } .code p { margin-top: 7px; font-size: 18px; line-height: 25px; } .code b { display: inline-block; margin: 3px 2px; font: 900 min(25px, 6.200vw)/32px var(--hd); color: var(--ink); }
+.code small { display: block; font-size: 18px; color: #5b6ba6; } .code b { display: inline-block; margin: 3px 2px; font: 900 min(25px, 6.200vw)/32px var(--hd); color: var(--ink); }
 .final .pen { margin-top: 12px; }
 .post { margin: calc(var(--st) + 60px) 10px 0; padding-bottom: calc(var(--sb) + 26px); text-align: center; }
 .post .paper { position: relative; padding: 92px 30px 88px; border-radius: 6px; background: #fffdf4; box-shadow: 0 10px 34px rgba(10, 20, 60, .4); }
@@ -189,11 +198,16 @@ sup { font-size: .64em; line-height: 0; vertical-align: .62em; }
 /* подписи: у каждого свой почерк */
 .post .sg { position: relative; margin: 12px -6px 0; color: #28399e; } .post .sg span { display: inline-block; margin: 0 11px; font: 600 min(37px, 9.800vw)/42px var(--let); transform: rotate(-4deg); }
 .post .sg span:nth-child(2) { font: 400 min(33px, 8.800vw)/42px var(--pen); color: #7a2a8c; transform: rotate(-2deg); } .post .sg span:nth-child(3) { font: 400 min(31px, 8.200vw)/40px var(--kid); color: #c2352f; transform: rotate(5deg); }
+/* диктор читает — строки проступают */
+.post .tx, .post .sg span { transition: opacity .9s; } .post.read .tx, .post.read .sg span { opacity: 0; } .post.read .on, .post.read .sg.on span { opacity: 1; }
+.post.read .sg.on span:nth-child(2) { transition-delay: .9s; } .post.read .sg.on span:nth-child(3) { transition-delay: 1.8s; }
+.post .gift { margin-top: 14px; padding: 13px 14px 16px; border-radius: 6px; background: rgba(255, 253, 244, .96); box-shadow: 0 4px 18px rgba(10, 20, 60, .35); } .gift p { font-size: 20px; line-height: 28px; } .gift b { display: block; margin: 4px 0; font: 900 20px/27px var(--hd); color: var(--ink); }
+.gift .pen { margin: 12px -5px 0; width: auto; } .gift .pen span { font-size: min(24px, 6.300vw); white-space: nowrap; } .gift .pen { animation: write 2.6s 1.2s infinite; } @keyframes write { 0%, 64%, 100% { transform: none; } 72% { transform: translateX(8px) rotate(-1.2deg); } 80% { transform: translateX(-3px); } 88% { transform: translateX(6px) rotate(-.8deg); } }
 .post .more { margin-top: 14px; padding: 5px 0 7px; border-radius: 6px; background: rgba(255, 253, 244, .93); box-shadow: 0 4px 18px rgba(10, 20, 60, .3); } .post .link { display: block; width: max-content; margin: 0 auto; color: var(--ink); } .post .from { font-size: 16px; }
 .note { z-index: 4; bottom: calc(var(--sb) + 30px); display: flex; align-items: center; justify-content: center; margin: 0 auto; width: max-content; max-width: 92%; padding: 9px 17px 10px 13px; border-radius: 22px; background: rgba(16, 26, 78, .72); color: #fff; font-size: 18px; font-size: min(18px, 4.6vw); line-height: 25px; white-space: nowrap; animation: note 6s both; pointer-events: none; } .note.off { animation: noteoff .35s both; } @keyframes noteoff { from { opacity: 1; } to { opacity: 0; } } .note svg { flex: none; width: 22px; height: 22px; margin-right: 9px; } @keyframes note { 0% { opacity: 0; transform: translateY(14px); } 9%, 86% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 
 @media (max-height: 700px) { .eq { height: 52px; } .eq.ask { height: 60px; } .tag { height: 54px; line-height: 50px; } .ex { min-height: 47px; } .work { margin-top: 10px; padding-top: 8px; } .work .cap span { display: none; } }
-@media (max-height: 620px) { .talk .gn { width: 96px; height: 132px; margin-bottom: -13px; } .talk .bub::before { left: 90px; } .talk .bub { font-size: 19px; line-height: 27px; padding: 13px 16px 14px; } .cal { transform: translateX(19px) scale(.74); } .title { padding-top: calc(var(--st) + 44px); } .seven .say { min-height: 98px; font-size: 22px; line-height: 28px; } .seven .card:first-child { padding: 7px 12px 8px; } .pen { height: 56px; } .pen svg { height: 56px; } }
+@media (max-height: 620px) { .talk { --gn: 119px; } .talk .gn { width: 96px; height: 132px; margin-bottom: -13px; } .talk .bub::before { left: 90px; } .talk .bub { font-size: 19px; line-height: 27px; padding: 13px 16px 14px; } .cal { transform: translateX(19px) scale(.74); } .title { padding-top: calc(var(--st) + 44px); } .seven .say { min-height: 98px; font-size: 22px; line-height: 28px; } .seven .card:first-child { padding: 7px 12px 8px; } .pen { height: 56px; } .pen svg { height: 56px; } }
 @media (max-width: 374px) { .eq { font-size: 25px; } .eq canvas { width: 46px !important; height: 46px !important; } .eq u { width: 20px; } .eq span { margin-left: 5px; } .eq .box { min-width: 74px; padding: 0 6px; } }
 @media (max-width: 359px) { .seven h2 { font-size: 19px; line-height: 26px; } .seven .card p { white-space: normal; font-size: 15px; line-height: 20px; } body { font-size: 18px; } .sheet h2 { font-size: 25px; } .bub { font-size: 17px; line-height: 24px; } }
 @media (prefers-reduced-motion: reduce) { .loud * { animation: none !important; } .up, .popin, .nope, .gn .eye, .talking .mus { animation-duration: .01s; animation-iteration-count: 1; } .seven .orb { transition: none; } .seven .away, .seven .away .pt { transform: none; } .seven .pt { transition: opacity .4s; } }
@@ -210,7 +224,7 @@ sup { font-size: .64em; line-height: 0; vertical-align: .62em; }
 <noscript>Для этой открытки нужен JavaScript.</noscript>
 <script>
 'use strict';
-const PACKS = {"fx":"be46488f","m-apr":"53151cf6","m-dec":"6491a0de","m-feb":"b555aba1","m-jan":"3b282a53","m-jun":"e85434c2","m-mar":"5d7a487a","m-may":"bf5e7c1d","m-waltz":"9051a589","v-all":"38bb6978","v-fin":"51f056cf","v-intro":"d5bf4892","v-market":"30d906e6","v-petrov":"00f37a13","v-way":"3938a32a"};
+const PACKS = {"fx":"be46488f","m-apr":"53151cf6","m-dec":"6491a0de","m-feb":"b555aba1","m-jan":"3b282a53","m-jun":"e85434c2","m-mar":"5d7a487a","m-may":"bf5e7c1d","m-waltz":"9051a589","v-all":"bc034485","v-fin":"0331acb5","v-intro":"c8e777e4","v-market":"a6c3f42d","v-petrov":"ef1cfc84","v-way":"518dd9ee"};
 /*
  * НАСТРОЙКИ ОТКРЫТКИ: всё, что может захотеться поменять, лежит здесь.
  * После правки выполнить: python3 build.py
@@ -233,7 +247,10 @@ const CONFIG = {
     // Код: пять слов на пяти табличках в саду. codeText — та же фраза целиком
     code: ['КАБАЧКИ', 'ДЕЛЯТСЯ', 'НА ВСЕХ,', 'КРОМЕ', 'НУЛЯ'],
     codeText: 'Кабачки делятся на всех, кроме нуля',
-    codeNote: 'Отправьте его Алексею: по нему выдают подарок.',
+    codeKeep: 'Запоминать не нужно, я всё записал.',
+    // под поздравлением, рядом с карандашом «Забрать подарок». Здесь говорит семья, поэтому на «ты»
+    gift: 'А теперь подарок! Нажми на красный карандаш и отправь сообщение Алексею. Код в нём уже есть.',
+    codeNote: 'Отправь его Алексею: по нему выдают подарок.',
 
     // Цветик-семицветик: семь лепестков, на каждом пожелание
     wishes: [
@@ -247,7 +264,7 @@ const CONFIG = {
     ],
 
     // Открытка в самом конце: поздравление от всей семьи и подписи (sign), ни гнома, ни Петрова, ни задач.
-    // Её не читают вслух, играет вальс, поэтому текст можно менять свободно
+    // Её читает вслух диктор, строка за строкой: поменяли строку — озвучьте её заново
     finalTitle: 'С Новым годом!',
     finalText: [
         'Дорогая наша мама\u00a0и бабушка!',
@@ -319,8 +336,8 @@ const buzz = (p) => { try { if (navigator.vibrate) navigator.vibrate(p); } catch
 /* Прогресс. Если хранилище закрыто (приватный режим), играем без сохранения. */
 const Store = {
     key: 'zadacha-2027',
-    // done — сколько месяцев прошло (0…5); won остаётся и после «Посмотреть сначала»: полученную открытку нельзя потерять
-    fresh: () => ({ v: 1, met: false, done: 0, wishes: false, won: false }),
+    // done — сколько месяцев прошло (0…5), sent — код отправлен; won и sent остаются и после «Посмотреть сначала»: полученную открытку нельзя потерять
+    fresh: () => ({ v: 1, met: false, done: 0, wishes: false, won: false, sent: false }),
     d: null,
     load() {
         this.d = this.fresh();
@@ -335,8 +352,8 @@ const Store = {
         try { localStorage.setItem(this.key, JSON.stringify(this.d)); } catch (e) { /* нет доступа */ }
     },
     reset() {
-        const won = this.d.won;
-        this.d = this.fresh(); this.d.won = won;
+        const { won, sent } = this.d;
+        this.d = Object.assign(this.fresh(), { won, sent });
         this.save();
     },
 };
@@ -589,6 +606,8 @@ const Snd = (() => {
         },
         set(v) { on = v; if (out) out.gain.setTargetAtTime(v ? 1 : 0, ac.currentTime, 0.05); if (v) ready(); else Voice.stop(); },
         hush(h) { if (!ac) return; if (h) { ac.suspend(); if (still) still.pause(); } else { ac.resume().catch(() => {}); hold(); } },
+        /* Звук замер сам, хотя страница на экране (звонок, чужая музыка): пробуем оживить без касания */
+        wake() { if (ac && on && ac.state !== 'running' && !document.hidden) ac.resume().then(ready).catch(() => {}); },
         /* Для голоса: контекст, если звук сейчас слышен, и выход */
         get ctx() { return ac && on && ac.state === 'running' ? ac : null; },
         get vox() { return vox; },
@@ -611,50 +630,54 @@ const Voice = (() => {
         const { s, g, end } = cur, t = s.context.currentTime;
         cur = null; s.onended = null; g.gain.setTargetAtTime(0, t, 0.02); s.stop(t + 0.12); end();
     }
-    function finish() { list = []; each = null; Snd.duck(false); const e = ends; ends = []; e.forEach((f) => f()); UI.lips(); }
-    function stop() { turn++; cut(); if (list.length || ends.length) finish(); }
+    function finish(ok) { list = []; each = null; Snd.duck(false); const e = ends; ends = []; e.forEach((f) => f(ok)); UI.lips(); }
+    function stop() { turn++; cut(); if (list.length || ends.length) finish(false); }
 
-    /* Проиграть одну запись до конца */
+    /* Проиграть одну запись до конца. Обещание: прозвучала ли она */
     const play = (k, b, my) => new Promise((end) => {
         const ac = Snd.ctx;
-        if (!ac) { end(); return; } // пока длилась пауза между репликами, звук прервал звонок
+        if (!ac) { end(false); return; } // пока длилась пауза между репликами, звук прервал звонок
         const s = ac.createBufferSource(), g = ac.createGain();
         if (!meter || meter.context !== ac) { meter = ac.createAnalyser(); meter.fftSize = 1024; wave = new Uint8Array(1024); meter.connect(Snd.vox); }
         s.buffer = b; s.connect(g); g.connect(meter);
         // звонок или блокировка экрана могут остановить звук без события: не ждём вечно
         const guard = setInterval(() => { if (ac.state === 'running' && ac.currentTime > t0 + b.duration + 1) go(); }, 700), t0 = ac.currentTime;
-        const go = () => { clearInterval(guard); if (cur && cur.s === s) cur = null; end(); };
+        const go = () => { clearInterval(guard); if (cur && cur.s === s) cur = null; end(true); };
         cur = { s, g, t0, end: go, k }; s.onended = go;
         Snd.duck(true); s.start(); UI.lips();
         if (each && my === turn) each(k);
     });
 
-    async function run(my, pause) {
+    async function run(my, pause, gap) {
+        let ok = true;
+        warm(list[0]);
         if (pause) await wait(pause);
         while (list.length && my === turn) {
             const k = list[0];
             for (let n = 0; n < 25 && !clips[k] && Pack.busy && my === turn; n++) await wait(100); // набор ещё загружается: подождём, но недолго
-            const b = my === turn && Snd.ctx ? await warm(k) : null;
+            const b = my === turn && clips[k] ? await warm(k) : null;
+            // между репликами — вдох, между разными голосами подлиннее
+            if (b && last && last !== k) await wait(Math.max(gap, clips[last] && clips[last].w === clips[k].w ? 130 : 280));
+            // ушла в другое приложение или говорит по телефону: дождёмся. После возвращения звук оживает не сразу
+            for (let n = 0; n < 10 && b && !Snd.ctx && my === turn; n = document.hidden ? 0 : n + 1) { if (n === 2) Snd.wake(); await wait(150); }
             if (my !== turn) return;
+            let heard = false;
             if (b && Snd.ctx) {
-                const w = clips[k].w;
-                // между репликами — вдох, между разными голосами подлиннее
-                if (last && last !== k) await wait(clips[last] && clips[last].w === w ? 130 : 280);
-                if (my !== turn) return;
-                await play(k, b, my); last = k;
+                warm(list[1]); // следующая расшифруется, пока звучит эта
+                heard = await play(k, b, my); last = k;
                 if (my !== turn) return;
             }
-            list.shift();
+            ok = ok && heard; list.shift();
         }
-        if (my === turn) finish();
+        if (my === turn) finish(ok);
     }
 
-    /* Сказать реплики подряд, прервав прежние. pause — сколько подождать, onEach — кто сейчас звучит */
-    function say(keys, pause = 0, onEach = null) {
+    /* Сказать реплики подряд, прервав прежние. pause — сколько подождать, onEach — кто сейчас звучит, gap — тишина между репликами */
+    function say(keys, pause = 0, onEach = null, gap = 0) {
         stop();
         if (!Snd.on) return;
         list = [].concat(keys).filter(Boolean); each = onEach; last = '';
-        if (list.length) run(turn, pause);
+        if (list.length) run(turn, pause, gap);
     }
     /* Добавить в очередь */
     function add(keys) { if (list.length) list.push(...[].concat(keys)); else say(keys); }
@@ -666,8 +689,8 @@ const Voice = (() => {
         say, add, stop,
         /* Расшифровать заранее, чтобы реплика началась сразу */
         warm: (k) => { if (Snd.on) warm(k); },
-        /* Обещание: всё сказано или прервано */
-        done: () => new Promise((r) => { if (list.length) ends.push(r); else r(); }),
+        /* Обещание: true — всё прозвучало, false — прервали, звук выключен или записи нет */
+        done: () => new Promise((r) => { if (list.length) ends.push(r); else r(false); }),
         get busy() { return list.length > 0; },
         /* Что звучит или вот-вот зазвучит */
         get key() { return list[0] || ''; },
@@ -1556,7 +1579,9 @@ function phoneSvg() {
 
 const UI = {
     root: null, bar: null, raf: 0,
+    idle: [25, 40], // через сколько секунд тишины гном напомнит и через сколько подскажет
     icons: {
+        skip: '<svg viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l7 7-7 7M15 7l7 7-7 7"/></svg>',
         on: '<svg viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff" d="M5 11h4l6-5v16l-6-5H5z"/><path d="M19 10.500c1.700 2 1.700 5 0 7M22 7.500c3.300 3.700 3.300 9.300 0 13"/></svg>',
         off: '<svg viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff" d="M5 11h4l6-5v16l-6-5H5z"/><path d="M19 11l6 6M25 11l-6 6"/></svg>',
         ear: '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M4 11h4l6-5v16l-6-5H4z"/><path d="M18 10.500c1.700 2 1.700 5 0 7M21.500 7.500c3.300 3.700 3.300 9.300 0 13"/></svg>',
@@ -1592,6 +1617,33 @@ const UI = {
         if (!Snd.on || !keys.some(Voice.has)) { void gn.getBoundingClientRect(); gn.classList.add('talking'); }
         Voice.say(keys, pause);
     },
+    /* Открытку ведёт голос: договорил — идём дальше сами. Если звук выключен или запись не пришла, шаг делает карандаш.
+       next — что дальше, pen — показать карандаш, live — экран ещё тот же, pause — сколько помолчать после реплики */
+    async lead(next, pen, live, pause = 1000) {
+        let still = 0, drawn = false; const draw = () => { if (!drawn) { drawn = true; pen(); } };
+        // звук замер (звонок, чужая музыка): пробуем оживить, а не вышло — тоже нужен карандаш
+        const dog = setInterval(() => {
+            if (!live()) { clearInterval(dog); return; }
+            if (Snd.ctx || !Snd.on || document.hidden) { still = 0; return; }
+            Snd.wake(); if (++still > 2) draw();
+        }, 1500);
+        for (;;) {
+            const ok = await Voice.done();
+            if (!live()) break;
+            if (Voice.busy) continue; // реплику перебила другая: дослушаем её
+            if (!ok) { draw(); break; }
+            await wait(pause);
+            if (!live()) break;
+            if (Voice.busy) continue;
+            next(); break;
+        }
+        clearInterval(dog); // дальше либо следующий экран, либо карандаш
+    },
+    /* Маленькая стрелка «дальше»: для тех, кому не хочется дослушивать */
+    skip(f) { const b = el('button', 'skip fadein', this.icons.skip); b.setAttribute('aria-label', 'Дальше'); return this.tap(b, (e) => { e.stopPropagation(); f(); }); },
+    /* Показать, что нажимать: примеры, ценники или отметки по очереди подпрыгивают */
+    call(box) { const e = $('.marks', box) || box; e.classList.remove('call'); void e.offsetWidth; e.classList.add('call'); setTimeout(() => e.classList.remove('call'), 1700); },
+
     /* Подпись под музыкой: что сейчас играет */
     caption(t) { const e = this.show('note', `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.500l11-2.300v13.600a3.300 3 0 1 1-2-2.700V7.500l-7 1.500v9.800a3.300 3 0 1 1-2-2.700z" fill="currentColor"/></svg><span>Чайковский. «${t}»</span>`); setTimeout(() => e.remove(), 6000); },
     /* Кнопка «Прочитать вслух»: второе нажатие останавливает, чужую реплику перебивает */
@@ -1600,22 +1652,26 @@ const UI = {
         return this.tap(b, () => { const k = keys(); if (k.includes(Voice.key)) { Voice.stop(); return; } if (!Snd.on) $('#snd').click(); Voice.say(k); }, '');
     },
 
-    /* Разговор с гномом: реплики по одной, кнопка под ними. high — поднять картину, чтобы гном не загораживал таблички */
+    /* Разговор с гномом: реплики сменяются сами, вслед за голосом. last — подпись карандаша, если голоса нет,
+       high — поднять картину, чтобы гном не загораживал таблички */
     talk(lines, last, n, high) {
         return new Promise((done) => {
             let i = -1;
             $$('.note', this.root).forEach((n) => { n.classList.add('off'); setTimeout(() => n.remove(), 400); }); // подпись уступает место гному
             const e = this.show('talk up', `${gnomeSvg(n)}<div class="bub" aria-live="polite"></div>`), b = $('.bub', e), gn = $('.gn', e);
+            const lift = () => Scene.lift(e.offsetHeight - (high ? 8 : gn.getBoundingClientRect().height - 20));
             const next = () => {
                 if (++i >= lines.length) { Voice.stop(); e.remove(); done(); return; }
+                const my = i; go.remove(); skip.hidden = false;
                 b.innerHTML = rich(lines[i]); b.classList.remove('fadein'); void b.offsetWidth; b.classList.add('fadein');
                 this.speak(gn, [lines[i]], i ? 0 : 250); Voice.warm(lines[i + 1]);
                 $('span', go).textContent = i === lines.length - 1 ? last : 'Дальше';
-                Scene.lift(e.offsetHeight - (high ? 8 : gn.getBoundingClientRect().height - 20));
+                this.lead(next, () => { skip.hidden = true; e.append(go); lift(); }, () => i === my && e.isConnected, 1100);
+                lift();
             };
-            const go = this.pen('Дальше', next);
-            e.append(go);
-            let k = 0; gn.style.pointerEvents = 'auto'; gn.addEventListener('click', () => { const t = GNOME.pi[k++ % GNOME.pi.length]; Snd.unlock(); Snd.play('clink'); b.textContent = t; this.speak(gn, [t], 200); });
+            const go = this.pen('Дальше', next), skip = this.skip(next);
+            e.append(skip);
+            let k = 0; gn.style.pointerEvents = 'auto'; gn.addEventListener('click', () => { const t = GNOME.pi[k % GNOME.pi.length]; Snd.unlock(); Snd.play('clink'); if (Snd.on && !Voice.has(t)) return; k++; b.textContent = t; this.speak(gn, [t], 200); });
             next();
         });
     },
@@ -1629,7 +1685,7 @@ const UI = {
         const fit = () => w.style.setProperty('--bar', `${bar.offsetHeight}px`);
         const show = (t) => { bub.innerHTML = rich(t); bub.classList.remove('popin'); void bub.offsetWidth; bub.classList.add('popin'); fit(); };
         /* Реплика может состоять из нескольких записей: say('Верно!', 'Потому что…') */
-        let said = [];
+        let said = [], over = false;
         const say = (...t) => { said = t; show(t.join(' ')); UI.speak(gn, t, 260); };
         this.root.append(cheat); const box = $('.box', w); let used = 0;
         const api = {
@@ -1641,10 +1697,22 @@ const UI = {
                 const r = e.getBoundingClientRect(), top = 62, low = bar.getBoundingClientRect().top - 22, d = r.top < top || r.height > low - top ? r.top - top : Math.max(0, r.bottom - low);
                 if (Math.abs(d) > 1) w.scrollTo({ top: w.scrollTop + d, behavior: CALM ? 'auto' : 'smooth' });
             },
-            /* Решено: реплика и кнопка «Дальше». focus — что оставить на виду */
-            win(t, focus) { cheat.hidden = true; say(t); return new Promise((f) => { const p = UI.pen('Дальше', () => f()); p.classList.add('popin'); bar.append(p); fit(); setTimeout(() => api.see(focus), 80); }); },
+            /* Что подсветить, когда подсказки кончились: верные ответы */
+            right: () => [],
+            /* Решено: гном договорит, и открытка пойдёт дальше сама. focus — что оставить на виду */
+            win(t, focus) {
+                cheat.hidden = over = true; say(t); setTimeout(() => api.see(focus), 80);
+                return new Promise((f) => {
+                    let gone = false; const next = () => { gone = true; f(); }, skip = UI.skip(next);
+                    $('.row', bar).append(skip);
+                    UI.lead(next, () => { const p = UI.pen('Дальше', next); p.classList.add('popin'); skip.remove(); bar.append(p); fit(); setTimeout(() => api.see(focus), 80); }, () => !gone && w.isConnected, 1500);
+                });
+            },
         };
-        const hint = () => { say(GNOME.cheat[Math.min(used, GNOME.cheat.length - 1)], task.hints[Math.min(used, task.hints.length - 1)]); used++; bring(); };
+        const hint = () => {
+            say(GNOME.cheat[Math.min(used, GNOME.cheat.length - 1)], task.hints[Math.min(used, task.hints.length - 1)]); used++; bring();
+            if (used > task.hints.length) api.right().forEach((e) => e.classList.add('glow')); // подсказки кончились: показываем сами
+        };
         this.tap(cheat, hint);
         // «подсказки у меня»: касание самого гнома тоже подсказывает, а когда всё решено, он повторяет последнее слово
         this.tap($('.row', bar), () => { if (cheat.hidden) UI.speak(gn, said, 0); else hint(); }, 'clink');
@@ -1655,7 +1723,18 @@ const UI = {
         ['touchstart', 'mousedown', 'wheel'].forEach((t) => w.addEventListener(t, () => { hands = true; }, { once: true, passive: true }));
         box.addEventListener('click', bring, { once: true });
         // сначала диктор читает задачу, потом слово берёт гном
-        show(task.start); said = [task.start]; Voice.say([task.lead, task.start], 700, (k) => { if (k === task.start) own(); });
+        show(task.start); said = [task.start]; Voice.say([task.lead, task.start], 700, (k) => { if (k === task.start) { own(); setTimeout(() => UI.call(box), 700); } });
+        // надолго задумалась: гном напоминает, что нажать, а потом подсказывает сам. Пока говорят или трогают лист, время не идёт
+        let quiet = 0, step = 0; const busy = () => { quiet = 0; };
+        [w, bar, cheat].forEach((q) => ['pointerdown', 'touchstart', 'scroll'].forEach((t) => q.addEventListener(t, busy, { passive: true })));
+        const tick = setInterval(() => {
+            if (!w.isConnected || over) { clearInterval(tick); return; }
+            if (Voice.busy || document.hidden) { quiet = 0; return; }
+            if (++quiet < UI.idle[step ? 1 : 0]) return;
+            quiet = 0; if (++step > 6) { clearInterval(tick); return; } // телефон, похоже, отложили
+            if (cheat.hidden) UI.speak(gn, said, 0); else if (step === 1) say(task.slow); else hint();
+            UI.call(box);
+        }, 1000);
         setTimeout(() => { if (!Voice.busy) own(); }, 9000); // звука нет: время прочитать самому
         $('h2', w).append(this.ear(() => [task.lead]));
         setTimeout(() => { if (w.isConnected) Scene.rest(true); }, 900);
@@ -1716,21 +1795,21 @@ const MONTH_DAYS = [31, 28, 31, 30, 31, 30];
 const PIECES = { feb: 'Масленица', mar: 'Песнь жаворонка', apr: 'Подснежник', may: 'Белые ночи', jun: 'Баркарола' };
 
 const GNOME = {
-    intro: [
-        'Здравствуйте, хозяйка! Я Пи, садовый гном. Рост 31,4 см, с округлением.',
-        'Стою тут с осени, считаю снежинки. Сбился на двух миллионах.',
-    ],
+    // на обложке: кто ведёт и что делать маме
+    hello: ['Здравствуйте, хозяйка! Я Пи, садовый гном. Рост 31,4 см, с округлением.', 'Устраивайтесь поудобнее! Дальше я всё покажу сам.'],
+    // после письма
+    intro: ['А вот и первая задача! Она лёгкая, я подскажу.'],
     // что он говорит в феврале, марте, апреле, мае и июне
     months: [
         ['Подснежники посреди зимы! Маршак был бы доволен.', 'И табличка оттаяла: «Кабачки». Зимой только они и снятся.'],
-        ['Закапало. Снеговик просил передать, что ему нехорошо.'],
-        ['Тюльпаны! А от снеговика осталось ведро. Хорошее ведро, пригодится.'],
+        ['Закапало. Снеговик просил передать, что ему нехорошо.', 'Осталась вторая задача. Она последняя.'],
+        ['Тюльпаны! А от снеговика осталось ведро. Хорошее ведро, пригодится.', 'Задачи кончились! Дальше просто смотрите, как всё цветёт.'],
         ['Яблоня зацвела! Ствол я побелил, пока вы считали.'],
         ['Июнь, хозяйка! Пионы, розы, и шапке моей наконец не холодно.'],
     ],
     // кнопка «Списать»
     cheat: ['Списываем? Я отвернулся.', 'Я? Ничего не видел.', 'Только никому.', 'Петрову не говорите.'],
-    pi: ['3,14159265358979… Дальше не помню, шапка сползла.', 'Щекотно! У меня борода в форме числа пи.', 'Осторожно, я керамический.', 'Гном делится только на себя и на единицу. Я простой.'],
+    pi: ['3,14159265358979… Дальше не помню, шапка сползла.', 'Щекотно! У меня борода в форме числа пи.', 'Осторожно, я керамический.', 'Гном делится только на себя и на единицу. Я простой.', 'Стою тут с осени, считаю снежинки. Сбился на двух миллионах.'],
 };
 
 /* ---------- § 1. Тетрадь Петрова ---------- */
@@ -1739,6 +1818,8 @@ const NOTEBOOK = {
     month: 0,
     lead: 'Каникулы, а тетради всё равно с вами. Петров сдал контрольную: шесть примеров, <b>три ошибки</b>. Нажмите на примеры, где он ошибся.',
     start: 'Красная ручка у вас, подсказки у меня.',
+    // если долго ничего не нажимают
+    slow: 'Не спешите. Найдёте ошибку, нажмите на этот пример.',
     // ok — верно ли у Петрова; <u> подчеркнёт и <s> зачеркнёт красная ручка, fix — что она допишет
     items: [
         { ex: '(a + b)^{2} = <u>a^{2} + b^{2}</u>', fix: '+ 2ab', say: 'Удвоенное произведение потерял. Оно у него каждый год теряется.' },
@@ -1765,7 +1846,8 @@ const MARKET = {
     title: 'Букет',
     month: 2,
     lead: 'Седьмое марта. Цены выросли, ценники перепутались. Сколько стоит букет из трёх цветков?',
-    start: 'Если что, кнопка «Списать» наверху.',
+    start: 'Нажмите на нужный ценник. А если что, спросите меня.',
+    slow: 'Нажмите на нужный ценник. А если что, спросите меня.',
     pick: 'Нажмите на нужный ценник:',
     price: { tulip: 90, mimosa: 140, rose: 210 },
     rows: [['tulip', 'mimosa'], ['mimosa', 'rose'], ['rose', 'tulip']],
@@ -1782,7 +1864,7 @@ const MARKET = {
 
 const TASKS = [NOTEBOOK, MARKET];
 
-/* Две задачи. Каждая: Tasks[i](лист) → обещание, которое выполняется, когда задача решена и нажато «Дальше». */
+/* Две задачи. Каждая: Tasks[i](лист) → обещание, которое выполняется, когда задача решена и гном договорил. */
 const slip = () => { Snd.play('no'); buzz(40); };
 const shake = (e) => { e.classList.remove('nope'); void e.offsetWidth; e.classList.add('nope'); };
 
@@ -1792,11 +1874,12 @@ const Tasks = [
         const root = (s) => s.replace(/√\(([^)]*)\)/g, '<svg class="rt" viewBox="0 0 16 28" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"><path d="M0 17l3.500-2L8 27l7.500-26"/></svg><span class="sq">$1</span>');
         sh.box.innerHTML = `<div class="work"><div class="cap"><span>Контрольная работа</span>Петров, 7 Б класс</div>${NOTEBOOK.items.map((t, i) => `<button class="ex" data-i="${i}"><span class="num">${i + 1})</span><span class="tx">${root(rich(t.ex))}</span>${t.ok ? '' : `<span class="red">${rich(t.fix)}</span>`}</button>`).join('')}</div>`;
         let left = NOTEBOOK.items.filter((t) => !t.ok).length;
+        sh.right = () => $$('.ex:not(.bad)', sh.box).filter((b) => !NOTEBOOK.items[+b.dataset.i].ok);
         $$('.ex', sh.box).forEach((b) => UI.tap(b, () => {
             const t = NOTEBOOK.items[+b.dataset.i];
             if (b.classList.contains('bad') || !left) return;
             if (t.ok) { sh.say(t.say); if (!$('.fine', b)) { slip(); shake(b); b.append(el('span', 'fine popin', '+')); } return; }
-            b.classList.add('bad'); Snd.play('pen'); buzz(20); left--;
+            b.classList.remove('glow'); b.classList.add('bad'); Snd.play('pen'); buzz(20); left--;
             if (left) sh.say(t.say, `Осталось: ${left}.`); else sh.say(t.say);
             // дать гному договорить, но не держать дольше четырёх секунд
             if (!left) wait(1900).then(() => Promise.race([Voice.done(), wait(4000)])).then(grade);
@@ -1804,7 +1887,7 @@ const Tasks = [
         const grade = () => {
             sh.say(NOTEBOOK.found); Snd.play('ok'); sh.cheat.hidden = true;
             const m = el('div', 'marks popin', [2, 3, 4, 5].map((n) => `<button data-n="${n}" aria-label="Отметка ${n}">${n}</button>`).join(''));
-            sh.box.append(m); setTimeout(() => sh.see(m), 60);
+            sh.box.append(m); setTimeout(() => sh.see(m), 60); setTimeout(() => UI.call(sh.box), 1500);
             $$('button', m).forEach((b) => UI.tap(b, () => { const n = b.dataset.n, w = $('.work', sh.box); w.append(el('div', 'grade popin', n)); m.remove(); Snd.play('pen'); w.append(el('p', 'kid popin', NOTEBOOK.reply[n])); sh.win(NOTEBOOK.marks[n], w).then(done); sh.read(NOTEBOOK.reply[n]); }, ''));
         };
     }),
@@ -1818,18 +1901,19 @@ const Tasks = [
         const tags = el('div', 'tags', shuffle(MARKET.tags).map((n) => `<button class="tag" data-n="${n}"><svg viewBox="0 0 150 72" preserveAspectRatio="none" aria-hidden="true"><path d="M27 3h116q4 0 4 4v58q0 4-4 4H27L4 42q-3-6 0-12z"/></svg><i></i><span>${n} руб.</span></button>`).join(''));
         sh.box.append(el('p', 'pick', MARKET.pick), tags);
         // «?» похож на поле для ввода: касание показывает, что отвечать нужно ценником
-        UI.tap(box, () => { if (box.classList.contains('yes')) return; sh.see(sh.box); tags.classList.remove('call'); void tags.offsetWidth; tags.classList.add('call'); });
+        UI.tap(box, () => { if (box.classList.contains('yes')) return; sh.see(sh.box); UI.call(sh.box); });
+        sh.right = () => $$('.tag', tags).filter((b) => +b.dataset.n === sum(MARKET.ask));
         $$('.tag', tags).forEach((b) => UI.tap(b, () => {
             const n = +b.dataset.n;
             if (n !== sum(MARKET.ask)) { slip(); shake(b); b.disabled = true; b.classList.add('bad'); sh.say(MARKET.wrong[n]); return; }
-            b.classList.add('good'); box.textContent = n; box.classList.add('yes', 'popin'); Snd.play('win'); Snd.play('coins'); buzz(30);
+            b.classList.remove('glow'); b.classList.add('good'); box.textContent = n; box.classList.add('yes', 'popin'); Snd.play('win'); Snd.play('coins'); buzz(30);
             $$('.tag', tags).forEach((q) => { q.disabled = true; });
             sh.win(MARKET.win, ask).then(done);
         }, ''));
     }),
 ];
 
-/* Финал: цветик-семицветик, код с пяти табличек и открытка от всей семьи. */
+/* Финал: код с пяти табличек, цветик-семицветик, слово МАМА и открытка от всей семьи. */
 const Finale = {
     /* Семь лепестков, на каждом пожелание. Срывать можно любой, пожелания идут по порядку */
     flower() {
@@ -1840,62 +1924,59 @@ const Finale = {
                 <path d="M-6 20C-10 130-2 230 4 420h12C10 230 2 130 7 20z" fill="url(#st)"/><path d="M4 250C-50 250-104 214-118 164-62 160-10 196 4 250z" fill="#4d9a45"/><path d="M6 226C50 222 96 190 110 146 62 146 16 176 6 226z" fill="#6cb552"/><path d="M4 250C-30 214-70 186-118 164M6 226C32 192 66 166 110 146" fill="none" stroke="#2f7a3a" stroke-width="2" opacity=".5"/>
                 <circle r="147" fill="#fff" opacity="0"/>${Array.from({ length: N }, (_, i) => `<g transform="rotate(${((i * 360) / N).toFixed(2)})"><g class="orb"><g class="pt" data-i="${i}"><path d="M0-14C-22-34-56-74-49-112-44-140-15-148 0-133 15-148 44-140 49-112 56-74 22-34 0-14z" fill="url(#p${i % 7})" stroke="${C[i % 7][2]}" stroke-opacity=".55" stroke-width="1.500"/><path d="M0-46V-116M-9-52Q-27-82-26-112M9-52Q27-82 26-112" fill="none" stroke="${C[i % 7][2]}" stroke-opacity=".28" stroke-width="2" stroke-linecap="round"/><path d="M-37-104Q-37-124-21-131" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="5" stroke-linecap="round"/></g></g></g>`).join('')}
                 <circle class="mid" r="33" fill="url(#dc)" stroke="#c97806" stroke-width="1.500"/>${Array.from({ length: 70 }, (_, i) => { const q = 29 * Math.sqrt((i + 0.5) / 70), t = i * 2.39996; return `<circle cx="${(Math.cos(t) * q).toFixed(1)}" cy="${(Math.sin(t) * q).toFixed(1)}" r="1.900" fill="${i % 3 ? '#b86a04' : '#fff0a0'}" opacity=".6"/>`; }).join('')}</svg>`;
-            const svg = $('svg', e), pts = $$('.pt', svg), go = UI.pen('Дальше', () => { Voice.stop(); e.remove(); done(); }); let k = 0, last = -1000;
+            const svg = $('svg', e), pts = $$('.pt', svg), leave = () => { Voice.stop(); e.remove(); done(); }, go = UI.pen('Дальше', leave); let k = 0, last = -1000, turn = 0, blown = -5000;
             go.style.visibility = 'hidden'; e.append(go); // место под кнопку занято сразу, чтобы цветок потом не прыгал
             Voice.say('@seven', 600); W.slice(0, 2).forEach(Voice.warm);
-            const pluck = (i) => {
+            // не сорвала сама — после голоса лепесток уносит ветер. Кто срывает сам, того ветер ждёт дольше. Без звука открытка ждёт касания
+            const breeze = async (ms) => { const my = ++turn; if (!(await Voice.done())) return; await wait(ms); if (my === turn && k < N && e.isConnected && !document.hidden) { blown = performance.now(); pluck(-1, 2800); } };
+            const pluck = (i, calm) => {
                 let p = pts[i]; if (!p || p.dataset.off) p = pts.find((q) => !q.dataset.off); if (!p) return;
                 const orb = p.parentNode; p.dataset.off = 1; svg.insertBefore(orb.parentNode, $('.mid', svg)); void orb.getBoundingClientRect(); orb.classList.add('away'); // летит поверх остальных
                 Snd.unlock(); Snd.play('petal', k * 2); buzz(12);
                 say.innerHTML = `<span class="popin">${rich(esc(W[k]))}</span>`; Voice.say(W[k], 350); k++;
-                if (k < N) Voice.warm(W[k]); else { Voice.warm('Любят!'); wait(1700).then(() => Promise.race([Voice.done(), wait(7000)])).then(end); }
+                if (k < N) { Voice.warm(W[k]); breeze(calm); } else { Voice.warm('Любят!'); wait(1700).then(() => Promise.race([Voice.done(), wait(7000)])).then(end); }
             };
-            const hit = (ev, at) => { if (ev.timeStamp - last < 220) return; last = ev.timeStamp; const t = at.closest('.pt'); pluck(t ? +t.dataset.i : pts.findIndex((q) => !q.dataset.off)); };
+            // палец опоздал на миг: лепесток уже улетел с ветром, и его пожелание надо дослушать
+            const hit = (ev, at) => { if (ev.timeStamp - last < 220 || performance.now() - blown < 1300) return; last = ev.timeStamp; const t = at.closest('.pt'); pluck(t ? +t.dataset.i : pts.findIndex((q) => !q.dataset.off), 8000); };
             // «Срывайте!» — кто-то нажмёт, а кто-то и правда потянет лепесток. Работает и то и другое
             let from = null;
             svg.addEventListener('pointerdown', (ev) => { from = ev.target; });
             svg.addEventListener('pointerup', (ev) => { if (from) hit(ev, from); from = null; });
             svg.addEventListener('click', (ev) => hit(ev, ev.target));
+            breeze(6000);
             // «возвращайся, сделав круг»: все лепестки снова на месте
             const end = () => {
                 Snd.play('win'); Voice.say('Любят!', 300); $('.flower', e).style.pointerEvents = 'none';
                 pts.forEach((p, i) => setTimeout(() => { p.parentNode.classList.remove('away'); Snd.play('pop'); }, i * 110));
-                go.style.visibility = ''; go.classList.add('popin');
+                UI.lead(leave, () => { go.style.visibility = ''; go.classList.add('popin'); }, () => e.isConnected, 1300);
             };
         });
     },
 
-    /* Сад расцветает словом МАМА, таблички складываются в код. Отсюда же его и отправляют.
-       again — вернулись с открытки: сад уже расцвёл, ждать нечего */
-    async code(again) {
-        Scene.lift(92, 1.42); Scene.signs(false); Snd.quiet(false); Snd.music('waltz'); Voice.warm('@code'); Scene.mama(!!again);
-        if (!again) {
-            await wait(700);
-            Scene.mama(true); for (let i = 0; i < 16; i++) setTimeout(() => Snd.play('pop'), 250 + i * 150);
-            await wait(4300);
-        }
-        return new Promise((done) => {
-            // слова появляются вместе с голосом: метки времени лежат рядом с записью
-            const c = Snd.ctx && Voice.clip('@code'), n = CONFIG.code.length, at = c && c.t && c.t.length === n ? c.t.map((t) => t + 0.15) : CONFIG.code.map((_, i) => 0.3 + i * 0.35);
-            const e = UI.show('final top', `<div class="code fadein"><small>Код собран</small>${CONFIG.code.map((w, i) => `<b class="popin" style="animation-delay:${at[i].toFixed(2)}s">${esc(w)}</b>`).join(' ')}<p aria-live="polite">${rich(esc(CONFIG.codeNote))}</p></div>`), f = UI.show('final', '');
-            const next = () => { Voice.stop(); e.remove(); f.remove(); done(); };
-            const send = async () => {
-                Voice.stop(); const sent = this.send(); // меню «Поделиться» открывается только прямо из касания
-                $('.pen', f).disabled = true; setTimeout(both, 700); // дальше можно пройти, даже если меню закрыли; пауза — от двойного касания
-                const [text, key] = await sent; if (!text) return;
-                $('p', e).innerHTML = rich(text); Voice.say(key || text);
-            };
-            const both = () => { if (!f.isConnected) return; f.innerHTML = ''; f.append(UI.pen('Отправить код', send, true), UI.pen('К открытке', next)); Scene.lift(164, 1.42); };
-            if (c) Voice.say(['@code', '@send'], 150);
-            at.forEach((t) => setTimeout(() => Snd.play('knock'), t * 1000 + 30));
-            setTimeout(() => { if (!f.isConnected) return; Snd.play('win'); if (again) both(); else f.append(UI.pen('Отправить код', send)); f.classList.add('up'); }, at[n - 1] * 1000 + (c ? 900 : 750));
-        });
+    /* Таблички сложились в код. Понадобится он в самом конце, поэтому гном сразу успокаивает: запоминать не нужно */
+    async code() {
+        Scene.lift(0); Snd.quiet(false);
+        // слова появляются вместе с голосом: метки времени лежат рядом с записью
+        const c = Snd.ctx && Voice.clip('@code'), n = CONFIG.code.length, at = c && c.t && c.t.length === n ? c.t.map((t) => t + 0.15) : CONFIG.code.map((_, i) => 0.3 + i * 0.35);
+        const e = UI.show('final top', `<div class="code fadein"><small>Код собран</small>${CONFIG.code.map((w, i) => `<b class="popin" style="animation-delay:${at[i].toFixed(2)}s">${esc(w)}</b>`).join(' ')}</div>`);
+        at.forEach((t) => setTimeout(() => { if (e.isConnected) Snd.play('knock'); }, t * 1000 + 30));
+        Voice.say('@code', 150);
+        await Promise.race([Promise.all([Voice.done(), wait(2300)]), wait(9000)]); await wait(300);
+        await UI.talk([CONFIG.codeKeep], 'Дальше', 5);
+        e.remove();
     },
-    /* Отправить код. Возвращает [что написать на экране, что сказать]; пусто — меню закрыли, ничего не выбрав */
+    /* Сад расцветает словом МАМА, начинается вальс */
+    async bloom() {
+        UI.clear(); Scene.lift(92, 1.42); Scene.signs(false); Snd.quiet(false); Snd.music('waltz');
+        await wait(700);
+        Scene.mama(true); for (let i = 0; i < 16; i++) setTimeout(() => Snd.play('pop'), 250 + i * 150);
+        await wait(4300);
+    },
+    /* Отправить код. Возвращает [что сказать, ушёл ли]; пусто — меню закрыли, ничего не выбрав */
     async send() {
         const text = `Лето наступило! Мой код: «${CONFIG.codeText}»`;
-        if (navigator.share) { try { await navigator.share({ text }); Snd.play('win'); return ['Готово! А теперь открытка.', '@sent']; } catch (x) { if (x && x.name === 'AbortError') return []; } }
-        return [await copyText(text) ? 'Код скопирован. Вставьте его в сообщение и отправьте.' : 'Скопировать не вышло. Сфотографируйте открытку и пришлите фото.'];
+        if (navigator.share) { try { await navigator.share({ text }); Snd.play('win'); return ['Готово! С Новым годом!', true]; } catch (x) { if (x && x.name === 'AbortError') return []; } }
+        return [await copyText(text) ? 'Код скопирован. Вставь его в сообщение и отправь Алексею.' : 'Скопировать не вышло. Сфотографируй открытку и пришли фото.', false];
     },
 
     /* Украшение открытки: в каждом углу еловые ветки, цветы и ёлочный шар */
@@ -1923,21 +2004,50 @@ const Finale = {
         paper.prepend(c);
     },
 
-    /* Последняя страница: просто открытка от семьи. Ни гнома, ни Петрова, ни задач, вслух её никто не читает */
+    /* Последняя страница: открытка от семьи. Ни гнома, ни Петрова, ни задач, даже голос здесь один, диктора. Строки проступают вслед за ним.
+       Когда он дочитал, под открыткой появляется карандаш «Забрать подарок», а когда код отправлен, снова остаётся одна открытка */
     card(fresh) {
         UI.clear(); Scene.lift(92, 1.42); Scene.mama(true); Scene.signs(false); Snd.quiet(false); Snd.music('waltz');
-        Store.d.won = true; Store.save();
-        const w = UI.show('wrap', `<div class="post up"><div class="paper"><h2>${rich(esc(CONFIG.finalTitle)).replace(', ', ',<br>')}</h2>${CONFIG.finalText.map((t) => `<p class="tx">${rich(esc(t))}</p>`).join('')}<p class="sg" aria-label="${esc(CONFIG.sign)}">${CONFIG.sign.split(/, | и /).map((n) => `<span>${esc(n)}</span>`).join(' ')}</p></div>
-            <div class="more"><button class="link walk">Погулять по саду</button><button class="link kod">Код от подарка</button><button class="link again">Посмотреть сначала</button><a class="link from" href="audio/authors.txt" target="_blank" rel="noopener">Чья музыка и голоса</a></div></div>`);
+        const d = Store.d; d.won = true; Store.save();
+        const keys = [CONFIG.finalTitle, ...CONFIG.finalText.map((t) => t.replace(/\u00a0/g, ' ')), '@names'], loud = Snd.ctx && keys.every(Voice.has); // без голоса всё поздравление видно сразу
+        const w = UI.show('wrap', `<div class="post up${loud ? ' read' : ''}"><div class="paper"><h2>${rich(esc(CONFIG.finalTitle)).replace(', ', ',<br>')}</h2>${CONFIG.finalText.map((t) => `<p class="tx">${rich(esc(t))}</p>`).join('')}<p class="sg" aria-label="${esc(CONFIG.sign)}">${CONFIG.sign.split(/, | и /).map((n) => `<span>${esc(n)}</span>`).join(' ')}</p></div>
+            <div class="gift popin" hidden><p aria-live="polite"></p></div>
+            <div class="more fadein" hidden><button class="link kod">Код от подарка</button><button class="link again">Посмотреть сначала</button><a class="link from" href="audio/authors.txt" target="_blank" rel="noopener">Чья музыка и голоса</a></div></div>`);
+        const post = $('.post', w), gift = $('.gift', w), note = $('p', gift), rows = [$('h2', w), ...$$('.tx', w), $('.sg', w)];
+        const see = (e) => { const r = e.getBoundingClientRect(), k = r.bottom + 22 - w.getBoundingClientRect().bottom; if (k > 1) w.scrollTo({ top: w.scrollTop + k, behavior: CALM ? 'auto' : 'smooth' }); };
         this.frame($('.paper', w));
-        UI.tap($('.walk', w), () => { w.hidden = true; const b = UI.show('final fadein', ''); b.append(UI.pen('К открытке', () => { b.remove(); w.hidden = false; }, true)); });
-        UI.tap($('.kod', w), () => { w.remove(); this.code(true).then(() => this.card()); });
-        UI.tap($('.again', w), () => { Store.reset(); Scene.jump(0); Main.start(); });
+        const offer = (html, label) => {
+            note.innerHTML = html; $$('.pen', gift).forEach((p) => p.remove()); gift.hidden = false;
+            const pen = UI.pen(label, async () => {
+                Voice.stop(); pen.disabled = true; setTimeout(() => { pen.disabled = false; }, 1500); // от двойного касания
+                const [text, sent] = await this.send(); if (!text) return; // меню «Поделиться» открывается только прямо из касания
+                note.innerHTML = rich(esc(text)) + (sent ? '' : `<b>«${esc(CONFIG.codeText)}»</b>`); Voice.say(text);
+                if (!sent) { see(gift); return; }
+                d.sent = true; Store.save(); pen.remove();
+                await Voice.done(); await wait(1500); if ($('.pen', gift)) return;
+                w.scrollTo({ top: 0, behavior: CALM ? 'auto' : 'smooth' }); await wait(900); if (!$('.pen', gift)) gift.hidden = true;
+            });
+            gift.append(pen); setTimeout(() => see(gift), 60);
+        };
+        let over = false;
+        const ready = () => {
+            if (over) return; over = true;
+            post.classList.remove('read'); $('.more', w).hidden = false;
+            if (d.sent) return;
+            const text = rich(esc(CONFIG.gift)); offer(text, 'Забрать подарок'); const was = note.innerHTML; Voice.say(CONFIG.gift, 500);
+            // задумалась у карандаша: повторить один раз
+            setTimeout(() => { if (w.isConnected && note.innerHTML === was && !d.sent && !Voice.busy && !document.hidden) { see(gift); Voice.say(CONFIG.gift); } }, 45000);
+        };
+        UI.tap($('.kod', w), () => { Voice.stop(); offer(`<b>«${esc(CONFIG.codeText)}»</b>${rich(esc(CONFIG.codeNote))}`, 'Отправить код'); });
+        UI.tap($('.again', w), () => { Store.reset(); Scene.jump(0); Main.start(); Main.go(); });
         if (fresh) Snd.play('win');
+        Voice.say(keys, fresh ? 1000 : 700, (k) => { const r = rows[keys.indexOf(k)]; r.classList.add('on'); see(r); }, 700);
+        UI.lead(ready, ready, () => !over && w.isConnected, 0); // дочитал или голос пропал: поздравление видно целиком, под ним подарок
     },
 };
 
-/* Ход открытки: просьба прибавить звук → обложка → письмо → гном → пять месяцев, в двух из них по задаче → цветик-семицветик → код → открытка от всей семьи. */
+/* Ход открытки: просьба прибавить звук → обложка, гном здоровается → письмо → пять месяцев, в двух из них по задаче → код → цветик-семицветик → слово МАМА → открытка от всей семьи → подарок.
+   Экраны листает голос. Касаться нужно только там, где это и есть игра: громкость, ответы в задачах и подарок */
 const Main = {
     songs: ['jan', 'feb', 'mar', 'apr', 'may', 'jun'],
     /* Музыка, голоса природы и цвет полоски браузера: у каждого месяца свои */
@@ -1949,22 +2059,41 @@ const Main = {
         const b = $('#boot'), m = $('meta[name=theme-color]'), was = m.content, nap = setTimeout(() => Scene.rest(true), 600); // сад под занавесом нарисован и ждёт
         m.content = '#101a4e'; b.className = 'loud';
         b.innerHTML = `<div class="mid fadein">${phoneSvg()}<h2>${rich(esc(CONFIG.loud))}</h2><p>${rich(esc(CONFIG.loudText))}</p></div>`;
-        b.append(UI.pen('Готово', () => { m.content = was; clearTimeout(nap); Scene.rest(false); b.classList.add('off'); setTimeout(() => b.remove(), 700); }));
+        b.append(UI.pen('Готово', () => { m.content = was; clearTimeout(nap); Scene.rest(false); b.classList.add('off'); setTimeout(() => b.remove(), 700); Awake.on(); this.go(); }));
     },
 
+    /* Обложка. Кнопок на ней нет: после первого касания ведёт голос */
     start() {
         const d = Store.d, all = d.done === 5 && d.wishes, first = !d.done;
         UI.clear(); Scene.lift(0); this.air(d.done, all ? 'waltz' : d.done ? undefined : 'dec');
         if (all) { Scene.mama(true); Scene.signs(false); Scene.lift(100, 1.42); }
+        if (d.met && !all && Snd.on) Pack.load('v-all'); // в нём «С возвращением»
         this.ahead(d.done > 2 ? 2 : d.done ? 1 : 0);
         const w = Math.min($('#app').clientWidth - 28, 400);
-        const e = UI.show(d.done ? 'title' : 'title new', `<h1></h1><p${first ? ' class="ny">С Новым годом!' : `>${all ? '' : d.done === 5 ? 'Лето наступило!' : `На даче ${MONTHS[d.done].toLowerCase()}`}`}</p><div class="low">${first ? '<p><span>До лета пять месяцев.</span> <span>Или две задачи.</span></p>' : ''}</div>`);
-        $('h1', e).append(UI.logo(w, d.done >= 3));
-        const low = $('.low', e);
-        low.append(UI.pen(d.met && !all ? 'Продолжить' : 'Открыть', () => { e.remove(); if (all && d.won) Finale.card(); else this.run(); })); // закрыли на экране с кодом — вернёмся к нему
-        // прогресс стирается только со второго касания
-        if (d.met && !all) { let sure = false; const b = UI.tap(el('button', 'link', 'Начать сначала'), () => { if (!sure) { sure = true; b.textContent = 'Стереть всё и начать?'; return; } Store.reset(); Scene.jump(0); this.start(); }); low.append(b); }
-        if (d.won && !all) low.append(UI.tap(el('button', 'link', 'Открыть поздравление'), () => { Scene.jump(5); this.air(5, 'waltz'); Finale.card(); }));
+        this.cover = UI.show(d.done ? 'title' : 'title new', `<h1></h1><p${first ? ' class="ny">С Новым годом!' : `>${all ? '' : d.done === 5 ? 'Лето наступило!' : `На даче ${MONTHS[d.done].toLowerCase()}`}`}</p>`);
+        $('h1', this.cover).append(UI.logo(w, d.done >= 3));
+    },
+    async go() {
+        const d = Store.d, e = this.cover, all = d.done === 5 && d.wishes;
+        // ведёт голос, поэтому на медленной связи обложка его дождётся, но не дольше восьми секунд
+        const near = (pack) => Promise.all([wait(600), Promise.race([Snd.on ? Pack.load(pack) : null, wait(8000)])]);
+        if (all) { await near('v-fin'); Finale.card(); return; }
+        if (d.met) await this.back(e, near('v-all')); else { await near('v-intro'); await UI.talk(GNOME.hello, 'Открыть письмо', 0); }
+        e.remove(); this.run();
+    },
+    /* Закрыла на полпути и вернулась: открытка продолжится сама, а пока гном здоровается, можно начать сначала */
+    back(e, ready) {
+        return new Promise((done) => {
+            const low = el('div', 'low'), d = Store.d; let gone = false, sure = false;
+            const next = () => { if (gone) return; gone = true; Voice.stop(); done(); };
+            low.append(UI.pen('Продолжить', next));
+            // прогресс стирается только со второго касания
+            const b = UI.tap(el('button', 'link', 'Начать сначала'), () => { if (!sure) { sure = true; b.textContent = 'Стереть всё и начать?'; return; } gone = true; Store.reset(); Scene.jump(0); this.start(); this.go(); });
+            low.append(b);
+            if (d.won) low.append(UI.tap(el('button', 'link', 'Открыть поздравление'), () => { gone = true; Scene.jump(5); this.air(5, 'waltz'); Finale.card(); }));
+            e.append(low);
+            ready.then(() => { if (gone || sure) return; Voice.say('@back'); UI.lead(next, () => {}, () => !gone && !sure && e.isConnected, 2500); });
+        });
     },
 
     /* Записи по порядку: имя и до какого месяца оно нужно (6 — и на последней странице) */
@@ -1982,11 +2111,11 @@ const Main = {
         }
         while (d.done < 5) await this.month(d.done);
         if (!d.wishes) {
-            Scene.lift(0);
+            await Finale.code();
             await Finale.flower();
             d.wishes = true; Store.save();
         }
-        await Finale.code();
+        await Finale.bloom();
         Finale.card(true);
     },
 
@@ -1994,11 +2123,13 @@ const Main = {
         return new Promise((done) => {
             const w = UI.show('wrap', `<div class="sheet letter up"><p class="hi">${esc(CONFIG.hello)}</p>${CONFIG.letter.map((t) => `<p>${rich(esc(t))}</p>`).join('')}<p class="sg">${esc(CONFIG.sign)}</p></div>`);
             Snd.play('page');
-            $('.sheet', w).append(UI.pen('Дальше', () => { Voice.stop(); w.remove(); done(); }));
+            const sheet = $('.sheet', w), next = () => { if (!w.isConnected) return; Voice.stop(); w.remove(); skip.remove(); done(); }, skip = UI.skip(next);
+            UI.root.append(skip);
             // письмо читает гном: он выглядывает снизу, а строка, которая звучит, подсвечена
-            if (Pack.has('v-intro')) $('.sheet', w).append(el('div', 'peek up', gnomeSvg(0, true)));
+            if (Pack.has('v-intro')) sheet.append(el('div', 'peek up', gnomeSvg(0, true)));
             const text = [CONFIG.hello, ...CONFIG.letter, CONFIG.sign], ps = $$('.letter p', w), mark = (k) => ps.forEach((p, i) => p.classList.toggle('now', text[i] === k));
-            Voice.say(['@mail', ...text], 900, mark); Voice.done().then(() => mark(''));
+            Voice.say(['@mail', ...text], 900, mark, 350);
+            UI.lead(next, () => { mark(''); skip.remove(); sheet.append(UI.pen('Дальше', next)); }, () => w.isConnected, 1700);
         });
     },
 
@@ -2029,6 +2160,20 @@ const Main = {
     },
 };
 
+/* Голос ведёт минуту и дольше без единого касания, а телефон гасит экран уже через полминуты.
+   Просим не гасить, пока открытка идёт. Отложили телефон — через четыре минуты он погаснет как обычно */
+const Awake = {
+    lock: null, at: 0, asking: false,
+    async on() {
+        this.at = Date.now();
+        if (this.lock || this.asking || document.hidden || !navigator.wakeLock) return;
+        this.asking = true;
+        try { const l = this.lock = await navigator.wakeLock.request('screen'); l.addEventListener('release', () => { if (this.lock === l) this.lock = null; }); } catch (e) { /* не разрешили */ }
+        this.asking = false;
+    },
+    check() { if (Voice.busy) this.on(); else if (this.lock && Date.now() - this.at > 240000) this.lock.release().catch(() => {}); },
+};
+
 async function boot() {
     Store.load();
     try { await Promise.race([Promise.all(['900 40px "Vollkorn X"', '500 19px "Literata X"', '400 26px "Pangolin X"', '400 30px "Marck X"', '600 27px "Caveat X"'].map((f) => document.fonts.load(f, 'Мама abc 123'))), wait(3500)]); } catch (e) { /* системный шрифт тоже подойдёт */ }
@@ -2037,9 +2182,10 @@ async function boot() {
     Main.start();
     Main.loud();
 }
-addEventListener('pointerdown', () => Snd.unlock(), true);
+addEventListener('pointerdown', () => { Snd.unlock(); if (Awake.at) Awake.on(); }, true);
 addEventListener('touchend', () => Snd.unlock(), true);
-document.addEventListener('visibilitychange', () => { Snd.hush(document.hidden); if (document.hidden) Store.save(); });
+document.addEventListener('visibilitychange', () => { Snd.hush(document.hidden); if (document.hidden) Store.save(); else if (Awake.at) Awake.on(); });
+setInterval(() => Awake.check(), 10000);
 boot();
 
 </script>
