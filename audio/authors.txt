@@ -23,4 +23,4 @@ bigsoundbank.com, лицензия CC0.
 
 ГОЛОСА
 Придуманы и озвучены нейросетью на домашнем компьютере, живых прототипов у них нет.
-Built with Fish Audio (Fish Audio Drama 3). Эталоны голосов: VoxCPM2, OpenBMB.
+Built with Fish Audio (Fish Audio Drama 3, Fish Audio S2 Pro). Эталоны голосов: VoxCPM2, OpenBMB.
